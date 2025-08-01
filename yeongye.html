@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>연계전공 및 마이크로디그리</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: #F8F9FA;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .gradient-text {
+            background: linear-gradient(to right, #00A6A6, #77D977);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .kpi-card {
+            background-color: white;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 4px solid #00A6A6;
+        }
+        .kpi-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .timeline-item {
+            position: relative;
+            padding-bottom: 2.5rem;
+            padding-left: 2.5rem;
+            border-left: 4px solid #77D977;
+        }
+        .timeline-dot {
+            position: absolute;
+            left: -12px;
+            top: 0;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background-color: #00A6A6;
+            border: 4px solid #F8F9FA;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8">
+
+        <header class="text-center mb-16">
+            <h1 class="text-4xl md:text-6xl font-black mb-4 gradient-text">연계전공 및 마이크로디그리</h1>
+            <p class="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto">미래 바이오헬스 산업을 선도할 차세대 핵심 인재로 성장하세요!</p>
+        </header>
+
+        <section id="majors" class="mb-16">
+            <h2 class="text-3xl font-bold text-center mb-10">연계전공 종류</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="kpi-card">
+                    <h3 class="text-2xl font-bold text-[#00A6A6] mb-2">AI 천연물개발전공</h3>
+                    <p class="text-gray-600">AI와 한의학, 바이오 기술을 융합하여 천연물 소재의 기능성 탐색부터 제품 개발까지 전 과정을 아우르는 실무 중심의 융합 전공입니다.</p>
+                </div>
+                <div class="kpi-card">
+                    <h3 class="text-2xl font-bold text-[#00A6A6] mb-2">첨단바이오융합전공</h3>
+                    <p class="text-gray-600">첨단 바이오 기술과 타 학문 간의 융합을 통해 새로운 가치를 창출하고, 혁신적인 바이오헬스 산업을 이끌어 갈 인재를 양성하는 전공입니다.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="why" class="mb-16">
+            <h2 class="text-3xl font-bold text-center mb-10">왜 이 전공을 선택해야 할까요?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="kpi-card">
+                    <div class="text-5xl mb-4">🔬</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">취업 경쟁력 강화</h3>
+                    <p class="text-gray-600">동물 및 바이오 분야 취업을 위한 실무 중심의 역량을 갖춥니다.</p>
+                </div>
+                <div class="kpi-card">
+                    <div class="text-5xl mb-4">📈</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">미래 산업 트렌드</h3>
+                    <p class="text-gray-600">빠르게 변화하는 바이오 산업의 최신 기술과 동향을 학습합니다.</p>
+                </div>
+                <div class="kpi-card">
+                    <div class="text-5xl mb-4">🤖</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">AI 업무 환경 적응</h3>
+                    <p class="text-gray-600">No-code, Low-code 기반의 AI 도구를 활용하는 능력을 배양합니다.</p>
+                </div>
+                <div class="kpi-card">
+                    <div class="text-5xl mb-4">💻</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">데이터 처리 자동화</h3>
+                    <p class="text-gray-600">간단한 코딩 학습을 통해 업무 효율을 극대화하는 방법을 배웁니다.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="programs" class="mb-16">
+            <h2 class="text-3xl font-bold text-center mb-10">나에게 맞는 과정은? <span class="gradient-text">연계전공 vs 마이크로디그리</span></h2>
+            <div class="bg-white rounded-lg shadow-lg p-8 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <h3 class="text-2xl font-bold text-center text-[#00A6A6] mb-4">연계전공 (부전공)</h3>
+                    <p class="text-center text-7xl font-extrabold text-gray-800">35<span class="text-3xl font-bold">학점</span></p>
+                    <p class="text-center text-gray-600 mt-2">바이오헬스 분야의 깊이 있는<br>전문가가 되고 싶다면</p>
+                    <ul class="mt-4 text-left list-disc list-inside text-gray-600">
+                        <li>대상: 2, 3학년 재학생</li>
+                        <li>학위: 부전공 (이학사)</li>
+                        <li>혜택: 주전공 9학점 중복 인정</li>
+                    </ul>
+                </div>
+                <div class="border-t-2 md:border-t-0 md:border-l-2 border-dashed border-gray-300 pt-8 md:pt-0 md:pl-8">
+                    <h3 class="text-2xl font-bold text-center text-[#77D977] mb-4">마이크로디그리</h3>
+                    <p class="text-center text-7xl font-extrabold text-gray-800">12<span class="text-3xl font-bold">학점</span></p>
+                    <p class="text-center text-gray-600 mt-2">핵심 역량을 단기간에<br>집중적으로 이수하고 싶다면</p>
+                    <ul class="mt-4 text-left list-disc list-inside text-gray-600">
+                        <li>대상: 3학년 재학생</li>
+                        <li>학위: 마이크로디그리</li>
+                        <li>혜택: 핵심 과목 집중 이수</li>
+                    </ul>
+                </div>
+                <div class="md:col-span-2 text-center mt-6 bg-teal-50 p-4 rounded-lg">
+                     <p class="text-xl font-bold text-[#00A6A6]">공통 혜택: 소정의 장학금 지급 (계획)</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="roadmap" class="mb-16">
+            <h2 class="text-3xl font-bold text-center mb-12">전문가로의 성장 로드맵</h2>
+            <div class="max-w-3xl mx-auto">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <h3 class="text-xl font-bold text-[#00A6A6]">1단계: 기초 역량 확립</h3>
+                    <p class="text-gray-600">프로그래밍, 생명과학, 기초 한의학 등 융합 학문의 기본기를 다집니다.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <h3 class="text-xl font-bold text-[#00A6A6]">2단계: 핵심 기술 습득</h3>
+                    <p class="text-gray-600">머신러닝, 데이터 시각화, 천연물 화학, 효능 평가 등 실무 핵심 기술을 배웁니다.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <h3 class="text-xl font-bold text-[#00A6A6]">3단계: 실무 적용 및 심화</h3>
+                    <p class="text-gray-600">캡스톤 디자인, 현장 실습, 창업 아이템 개발을 통해 현장 문제 해결 능력을 기릅니다.</p>
+                </div>
+                <div class="timeline-item border-l-transparent">
+                    <div class="timeline-dot"></div>
+                    <h3 class="text-xl font-bold text-[#00A6A6]">4단계: 진로 개척</h3>
+                    <p class="text-gray-600">바이오헬스 산업의 연구원, 창업가, 전문가로 진출하여 미래를 선도합니다.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="career" class="mb-16">
+             <h2 class="text-3xl font-bold text-center mb-10">졸업 후, 당신의 미래는? <span class="gradient-text">다양한 진로</span></h2>
+             <div class="bg-white rounded-lg shadow-lg p-8 max-w-4xl mx-auto">
+                <p class="text-center text-gray-600 mb-8">본 전공을 통해 습득한 융합적 지식과 실무 역량은 바이오헬스 산업의 다양한 분야로 진출할 수 있는 기회를 제공합니다.</p>
+                <div class="chart-container h-[400px] md:h-[450px]">
+                    <canvas id="careerChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <footer class="text-center pt-8">
+            <h2 class="text-3xl font-bold mb-4">지금 바로 도전하세요!</h2>
+            <p class="text-gray-600 mb-6">미래 산업의 주인공이 될 여러분의 많은 지원 바랍니다.</p>
+            <a href="https://open.kakao.com/o/gAGCp7Jh" target="_blank" class="inline-block bg-gradient-to-r from-[#00A6A6] to-[#77D977] text-white font-bold py-3 px-8 rounded-full text-lg shadow-lg hover:shadow-xl transition-shadow duration-300">
+                연계전공 관심있는 사람 오픈채팅방
+            </a>
+            <p class="mt-8 text-sm text-gray-500">문의: 문형준 010-4131-1709</p>
+        </footer>
+
+    </div>
+
+    <script>
+        function wrapText(str, maxWidth) {
+            if (str.length <= maxWidth) {
+                return str;
+            }
+            const words = str.split(' ');
+            const lines = [];
+            let currentLine = '';
+            for (const word of words) {
+                if ((currentLine + ' ' + word).trim().length > maxWidth && currentLine.length > 0) {
+                    lines.push(currentLine);
+                    currentLine = word;
+                } else {
+                    currentLine = (currentLine + ' ' + word).trim();
+                }
+            }
+            if (currentLine.length > 0) {
+                lines.push(currentLine);
+            }
+            return lines;
+        }
+
+        const tooltipTitleCallback = (tooltipItems) => {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+                return label.join(' ');
+            } else {
+                return label;
+            }
+        };
+
+        const chartColors = ['#00A6A6', '#77D977', '#F2E7AE', '#F2B9A0', '#F28B82'];
+
+        const careerCtx = document.getElementById('careerChart').getContext('2d');
+        const careerLabels = [
+            '천연물 바이오 연구원',
+            '제약회사 기초연구원',
+            '바이오테크 창업가',
+            '천연물 유효성 평가 전문가',
+            '신약 후보물질 개발 연구원'
+        ].map(label => wrapText(label, 16));
+
+        new Chart(careerCtx, {
+            type: 'bar',
+            data: {
+                labels: careerLabels,
+                datasets: [{
+                    label: '진출 분야',
+                    data: [100, 95, 90, 85, 80],
+                    backgroundColor: chartColors,
+                    borderRadius: 8,
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: {
+                        display: false,
+                        max: 110
+                    },
+                    y: {
+                        ticks: {
+                            font: {
+                                size: 14,
+                                family: "'Noto Sans KR', sans-serif"
+                            }
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        enabled: false
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

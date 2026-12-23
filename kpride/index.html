@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>K-PRIDE 공유대학</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #f4f7fa;
+    --surface-2: #eef5fa;
+    --card: #ffffff;
+    --navy: #00548b;
+    --navy-dark: #003e68;
+    --ink: #142c37;
+    --muted: #556b78;
+    --line: #d9e4ee;
+    --chip-bg: #ffffff;
+    --shadow: 0 2px 10px rgba(20, 44, 55, 0.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e171d;
+      --surface: #15222b;
+      --surface-2: #192b37;
+      --card: #1a2a35;
+      --navy: #4ea8de;
+      --navy-dark: #74c0fc;
+      --ink: #ecf2f6;
+      --muted: #9eb3c0;
+      --line: #273c4a;
+      --chip-bg: #132029;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
+    }
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .top-stripe {
+    height: 6px;
+    background: var(--navy);
+    width: 100%;
+  }
+
+  .wrap {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 24px 18px calc(36px + env(safe-area-inset-bottom));
+  }
+
+  /* Header */
+  .hero {
+    margin-bottom: 24px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--navy);
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  .hero h1 {
+    margin: 0 0 6px;
+    font-size: clamp(24px, 5vw, 32px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .hero h1 .accent {
+    color: var(--navy);
+  }
+  .hero .sub {
+    margin: 0;
+    font-size: 15px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  /* Section header */
+  .sec-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 26px 0 12px;
+  }
+  .sec-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .sec-bar {
+    width: 4px;
+    height: 18px;
+    border-radius: 2px;
+    background: var(--navy);
+    flex-shrink: 0;
+  }
+  .sec-pill {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--navy);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .hint {
+    margin: -4px 0 12px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* Department list */
+  .dept-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  @media (min-width: 720px) {
+    .dept-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .dept-card.span-wide {
+      grid-column: span 2;
+    }
+  }
+
+  .dept-card {
+    appearance: none;
+    width: 100%;
+    text-align: left;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px;
+    cursor: pointer;
+    transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    color: inherit;
+    font: inherit;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .dept-card:hover {
+    border-color: var(--navy);
+    box-shadow: var(--shadow);
+  }
+  .dept-card:active {
+    transform: scale(0.99);
+  }
+  .dept-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .dept-area {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #ffffff;
+    background: var(--navy);
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+  @media (prefers-color-scheme: dark) {
+    .dept-area {
+      color: #0b141a;
+    }
+  }
+  .dept-arrow {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--navy);
+    white-space: nowrap;
+  }
+  .dept-name-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .dept-name {
+    font-size: 18px;
+    font-weight: 750;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  .track-cnt {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--navy);
+    background: var(--card);
+    border: 1px solid var(--line);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .chip {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--ink);
+    background: var(--chip-bg);
+    border: 1px solid var(--line);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  /* Criteria section */
+  .criteria-box {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 6px 16px;
+  }
+  .criteria-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .criteria-row:last-child {
+    border-bottom: none;
+  }
+  @media (min-width: 640px) {
+    .criteria-row {
+      flex-direction: row;
+      align-items: baseline;
+      gap: 16px;
+    }
+    .c-label {
+      width: 148px;
+      flex-shrink: 0;
+    }
+  }
+  .c-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .c-val {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .c-sub {
+    display: block;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* Detail view */
+  .detail-view {
+    display: none;
+  }
+  .detail-view.active {
+    display: block;
+  }
+  .main-view.hidden {
+    display: none;
+  }
+
+  .back-btn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-bottom: 16px;
+  }
+  .back-btn:hover {
+    border-color: var(--navy);
+  }
+
+  .detail-head {
+    margin-bottom: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  .detail-head h2 {
+    margin: 10px 0 4px;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .detail-eng {
+    margin: 0 0 8px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .detail-meta {
+    margin: 0 0 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  /* Filter & Search bar */
+  .controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  @media (min-width: 640px) {
+    .controls {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+  .grade-tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+  .grade-tab {
+    appearance: none;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 13px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .grade-tab.active {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #fff;
+  }
+  @media (prefers-color-scheme: dark) {
+    .grade-tab.active {
+      color: #0b141a;
+    }
+  }
+  .search-input {
+    appearance: none;
+    width: 100%;
+    max-width: 260px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    font: inherit;
+    font-size: 13.5px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    outline: none;
+  }
+  .search-input:focus {
+    border-color: var(--navy);
+  }
+
+  /* Term group & Course accordion */
+  .term-group {
+    margin-bottom: 20px;
+  }
+  .term-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--navy);
+    padding: 6px 2px 8px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 8px;
+  }
+  .term-cnt {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .course-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .course-item {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: border-color 0.15s ease;
+  }
+  .course-item.open {
+    border-color: var(--navy);
+    background: var(--card);
+    box-shadow: var(--shadow);
+  }
+  .course-btn {
+    appearance: none;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    padding: 13px 14px;
+    cursor: pointer;
+    color: inherit;
+    font: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .course-main {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+  .course-title-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .c-badge {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--navy);
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    padding: 1px 7px;
+    border-radius: 5px;
+    flex-shrink: 0;
+  }
+  .c-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    word-break: keep-all;
+  }
+  .c-eng {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .course-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .c-credit {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    background: var(--chip-bg);
+    border: 1px solid var(--line);
+    padding: 2px 7px;
+    border-radius: 6px;
+  }
+  .c-chev {
+    font-size: 13px;
+    color: var(--navy);
+    transition: transform 0.18s ease;
+  }
+  .course-item.open .c-chev {
+    transform: rotate(180deg);
+  }
+
+  .course-body {
+    display: none;
+    padding: 0 14px 14px;
+    border-top: 1px solid var(--line);
+  }
+  .course-item.open .course-body {
+    display: block;
+  }
+  .overview-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 11px 0 4px;
+  }
+  .overview-text {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.62;
+    color: var(--ink);
+    word-break: keep-all;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 30px 16px;
+    color: var(--muted);
+    font-size: 14px;
+    background: var(--surface);
+    border: 1px dashed var(--line);
+    border-radius: 12px;
+  }
+
+  .detail-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .nav-btn {
+    appearance: none;
+    flex: 1;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 11px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    text-align: center;
+  }
+  .nav-btn:hover {
+    border-color: var(--navy);
+  }
+
+  /* Q&A link card */
+  .qa-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 14px;
+    padding: 15px 16px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    text-decoration: none;
+    color: var(--ink);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .qa-link:hover {
+    border-color: var(--navy);
+    box-shadow: var(--shadow);
+  }
+  .qa-left {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .qa-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .qa-sub {
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .qa-cta {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+  <div class="top-stripe"></div>
+  <div class="wrap">
+    <!-- Main View -->
+    <main id="mainView" class="main-view">
+      <header class="hero">
+        <span class="badge">5극3특 중부권 공유대학 · 충북 PRIDE 기반</span>
+        <h1><span class="accent">K-PRIDE</span> 공유대학 학생 모집</h1>
+        <p class="sub">개설 학과·교과목 및 이수기준 안내</p>
+      </header>
+
+      <div class="sec-head">
+        <div class="sec-title"><span class="sec-bar"></span>개설 학과</div>
+        <span class="sec-pill">4대 분야 · 5개 학과 · 165개 교과목</span>
+      </div>
+      <p class="hint">학과를 누르면 개설 교과목을 볼 수 있고, 교과목을 누르면 개요가 열립니다.</p>
+
+      <div id="deptGrid" class="dept-grid"></div>
+
+      <div class="sec-head">
+        <div class="sec-title"><span class="sec-bar"></span>이수기준</div>
+      </div>
+
+      <section class="criteria-box" aria-label="이수기준">
+        <div class="criteria-row">
+          <div class="c-label">전공 이수</div>
+          <div class="c-val">
+            복수전공 또는 부전공으로 이수
+            <span class="c-sub">중도 포기 시 이수한 학점은 일반선택으로 인정</span>
+          </div>
+        </div>
+        <div class="criteria-row">
+          <div class="c-label">마이크로디그리</div>
+          <div class="c-val">
+            12학점 소단위 과정 (기본 일반선택)
+            <span class="c-sub">중도 포기 시에도 일반선택으로 인정 · 12학점 이수 후 전공으로 인정받으려면 ‘전공취득학점신청서’ 제출</span>
+          </div>
+        </div>
+      </section>
+
+      <a class="qa-link" href="https://open.kakao.com/o/s0chzI3h" target="_blank" rel="noopener noreferrer">
+        <span class="qa-left">
+          <span class="qa-title">1:1 익명 질문방</span>
+          <span class="qa-sub">카카오톡 오픈채팅으로 궁금한 점을 편하게 물어보세요</span>
+        </span>
+        <span class="qa-cta">바로가기 ›</span>
+      </a>
+    </main>
+
+    <!-- Detail View -->
+    <section id="detailView" class="detail-view" aria-live="polite">
+      <button id="backBtn" class="back-btn" type="button">← 전체 학과로</button>
+      <div id="detailContent"></div>
+      <div class="detail-nav">
+        <button id="prevDept" class="nav-btn" type="button"></button>
+        <button id="nextDept" class="nav-btn" type="button"></button>
+      </div>
+    </section>
+  </div>
+
+<script>
+  const DEPTS = [{"id": "bio-convergence", "area": "첨단바이오", "name": "바이오융합학과", "eng": "Department of Bio-Convergence", "courses": [{"grade": null, "semester": null, "category": "전선", "title": "바이오헬스총론", "eng_title": "Introduction to Biohealth", "credit": "3-3-0", "overview": "바이오헬스 산업의 개념과 발전 배경, 국내외 산업 동향 및 주요 정책을 이해하고, 바이오·의약·의료기기·디지털헬스케어 등 세부 산업 분야의 특성과 상호 연 계성을 학습한다. 또한 바이오헬스 산업의 기술 발전과 미래 성장 가능성을 분 석하고, 첨단산업 분야에서 요구되는 융합적 사고와 산업 전반에 대한 이해 역 량을 함양한다."}, {"grade": null, "semester": null, "category": "전선", "title": "바이오헬스산업마케팅", "eng_title": "Biohealth Industry Marketing", "credit": "3-3-0", "overview": "바이오헬스 산업의 시장 구조와 산업별 특성, 소비자 및 수요자 요구를 이해하고, 바이오의약품·의료기기·디지털헬스케어 제품과 서비스의 시장분석 및 마케팅 전략 수립 방법을 학습한다. 또한 시장조사, 경쟁제품 분석, 제품 포지셔닝, 사업 화 및 홍보 전략 등의 사례와 실습을 통해 바이오헬스 산업의 시장 경쟁력 확보 와 사업화 추진에 필요한 실무 역량을 함양한다."}, {"grade": null, "semester": null, "category": "전선", "title": "첨단생물약제학", "eng_title": "Advanced Biopharmaceutics", "credit": "3-3-0", "overview": "약물의 생체 내 흡수·분포·대사·배설 과정과 생물학적 이용률에 영향을 미치는 주요 요인을 이해하고, 생체 내 약물동태학 및 약물의 생리학적 작용 원리를 학 습한다. 또한 바이오의약품과 생물학적 제제의 전달 특성 및 생체이용률 평가 방법을 이해하고, 첨단 약물전달시스템과 의약품 개발에 적용할 수 있는 생물약 제학적 분석 및 응용 역량을 함양한다."}, {"grade": null, "semester": null, "category": "전선", "title": "의공학개론", "eng_title": "Introduction Biomedical Engineering", "credit": "3-3-0", "overview": "의학과 공학의 융합 학문인 의공학의 기본 개념과 발전 과정 및 주요 연구 분야를 이해하고, 생체신호 계측, 생체재료, 의료영상, 의료기기 및 재활공학 등 주요 기 술의 원리와 활용 사례를 학습한다. 또한 공학적 원리가 의료현장과 바이오헬스 산업에 적용되는 과정을 이해하고, 의료기기 및 첨단 의료기술 개발에 필요한 기초 융합 지식과 응용 역량을 함양한다."}, {"grade": null, "semester": 1, "category": "전선", "title": "바이오헬스와질병의이해", "eng_title": "Understanding Biohealth and Diseases", "credit": "3-3-0", "overview": "인체의 정상적인 구조와 생리적 기능 및 주요 질병의 발생 원인과 병태생리학적 특성을 이해하고, 질병의 예방·진단·치료 과정에서 활용되는 바이오헬스 기술 과 의료기술의 기본 원리를 학습한다. 또한 주요 만성질환 및 감염성 질환의 특 성과 최신 진단·치료 기술의 적용 사례를 분석하여 질병 중심의 바이오헬스 서 비스 이해와 보건의료 분야의 기초 전문역량을 함양한다."}, {"grade": null, "semester": 2, "category": "전선", "title": "의약품GMP문서관리", "eng_title": "Pharmaceutical GMP Documentation Management", "credit": "3-3-0", "overview": "의약품 제조 및 품질관리 과정에서 요구되는 GMP 문서체계와 문서관리 원칙을 이 해하고, 표준작업절차서(SOP), 제조기록서, 시험기록서 및 품질 관련 문서의 종 류와 작성 기준을 학습한다. 또한 문서의 작성·검토·승인·개정·보관 및 기 록관리 절차를 실습하고, 데이터 완전성(Data Integrity)과 문서 추적성 확보를 위한 제약산업의 문서관리 실무 역량을 함양한다."}, {"grade": null, "semester": 2, "category": "전선", "title": "디지털헬스케어와보건의료데이터이해", "eng_title": "Understanding Digital Healthcare and Healthcare Data", "credit": "3-3-0", "overview": "and Healthcare Data) 디지털헬스케어의 발전 배경과 주요 기술 및 보건의료 데이터의 생성·수집·저 장·관리 체계를 이해하고, 전자의무기록(EMR), 개인건강기록(PHR), 생체정보 및 공공보건의료 데이터의 특성과 활용 방법을 학습한다. 또한 보건의료 데이터의 표준화와 연계 및 활용 사례를 분석하고, 개인정보 보호와 데이터 보안 및 윤리 적 활용 원칙을 이해하여 디지털헬스케어 분야의 데이터 활용 기초 역량을 함양 한다."}, {"grade": null, "semester": 2, "category": "전선", "title": "의료기기품질관리", "eng_title": "Medical Device Quality Management", "credit": "3-3-0", "overview": "의료기기의 안전성과 유효성 및 성능을 확보하기 위한 품질관리의 기본 개념과 의 료기기 품질경영시스템의 운영 원리 및 국내외 관련 규제체계를 이해한다. 또한 위험관리, 설계관리, 공정관리, 제품검사, 부적합품 관리 및 품질개선 등 주요 품 질관리 절차와 실무 사례를 학습하여 의료기기 제조 및 품질관리 분야에서 요구 되는 전문 역량을 함양한다."}, {"grade": null, "semester": 2, "category": "전선", "title": "바이오헬스기초용어", "eng_title": "Basic Terminology in Biohealth", "credit": "3-3-0", "overview": "바이오헬스 산업 및 관련 학문 분야에서 공통적으로 사용되는 생명과학, 의약학, 의료기기, 보건의료 및 디지털헬스케어 관련 전문용어와 기본 개념을 학습한다. 또한 주요 전공용어의 의미와 활용 사례를 이해하고, 전공 교과목 학습 및 산업 현장에서 필요한 전문적인 의사소통과 기초 전공지식 활용 능력을 함양한다."}, {"grade": null, "semester": 2, "category": "전선", "title": "바이오헬스AI실무", "eng_title": "Biohealth Artificial Intelligence Programming practice", "credit": "3-3-0", "overview": "(Biohealth Artificial Intelligence Programming practice) 바이오헬스 산업에서 활용되는 인공지능의 기본 원리와 머신러닝 및 딥러닝 기술 의 특성을 이해하고, 생명정보·임상정보·의료영상 등 다양한 바이오헬스 데이 터의 AI 활용 사례를 학습한다. 또한 AI 기반 데이터 분석과 예측 모델 활용 실 습을 통해 바이오헬스 분야의 실제 문제를 해결하고, 인공지능 기술을 산업 현 장에 적용할 수 있는 실무 역량을 함양한다."}, {"grade": null, "semester": 2, "category": "전선", "title": "첨단산업약학", "eng_title": "Advanced Industrial Pharmacy", "credit": "3-3-0", "overview": "첨단 바이오헬스 산업에서 약학이 수행하는 역할과 의약품 연구개발, 생산 및 품 질관리 등 산업 전반의 연계 구조를 이해하고, 신약개발과 바이오의약품 및 첨 단 약물치료 기술의 발전 동향을 학습한다. 또한 정밀의료, 맞춤형 의약품 및 첨 단 약물전달 기술 등 미래 약학 산업의 핵심 분야를 탐색하여 산업 현장에서 요 구되는 융합적 전문지식과 실무 활용 능력을 함양한다."}, {"grade": null, "semester": 2, "category": "전선", "title": "제약산업기초이해", "eng_title": "Understanding the Fundamentals of the Pharmaceutical Industry", "credit": "3-3-0", "overview": "(Understanding the Fundamentals of the Pharmaceutical Industry) 제약산업의 개념과 발전 과정 및 산업 생태계를 이해하고, 신약개발, 의약품 생산, 품질관리, 인허가, 유통 및 판매에 이르는 제약산업의 전반적인 가치사슬과 직무 별 역할을 학습한다. 또한 국내외 제약산업의 시장 동향과 주요 기업 및 신기술 발전 사례를 분석하여 제약산업에 대한 이해도를 높이고, 관련 산업 분야의 진 로 탐색과 직무 수행에 필요한 기초 역량을 함양한다."}, {"grade": null, "semester": 2, "category": "전선", "title": "인체구조와생리의이해", "eng_title": "Understanding Human Anatomy and Physiology", "credit": "3-3-0", "overview": "인체를 구성하는 세포, 조직, 기관 및 기관계의 구조와 기능을 이해하고, 신경계· 순환계·호흡계·소화계·내분비계 등 주요 기관계의 생리적 작용과 상호 연관 성을 학습한다. 또한 인체의 항상성 유지와 생리적 변화 및 주요 기능 이상에 대한 기초 지식을 습득하여 보건의료, 바이오헬스 및 의료기기 관련 전공 학습 에 필요한 인체 이해 역량을 함양한다."}, {"grade": null, "semester": 2, "category": "전선", "title": "보건의료AI기초와활용", "eng_title": "Fundamentals and Applications of AI in Healthcare", "credit": "3-3-0", "overview": "Healthcare) 보건의료 분야에서 활용되는 인공지능의 기본 개념과 머신러닝 및 딥러닝의 작동 원리를 이해하고, 의료영상 분석, 질병 진단 및 예측, 환자 위험도 평가와 임상 의사결정 지원 등 다양한 AI 활용 사례를 학습한다. 또한 보건의료 데이터를 활 용한 인공지능 기술의 적용 가능성과 한계를 분석하고, AI 기반 보건의료 서비 스의 활용 및 데이터 해석 능력을 기초 실습을 통해 함양한다."}, {"grade": null, "semester": 2, "category": "전선", "title": "의료기기제조공정기초", "eng_title": "Fundamentals of Medical Device Manufacturing Processes", "credit": "3-3-0", "overview": "Processes) 의료기기의 생산과 품질 확보에 필요한 제조공정의 기본 개념과 생산 시스템의 구 성 및 운영 원리를 이해하고, 원자재 관리, 부품 가공, 조립, 멸균 및 포장 등 주 요 제조공정의 특성을 학습한다. 또한 의료기기 제조공정별 품질관리 요소와 공 정검증의 기본 원리를 이해하고, 제조시설 및 생산현장에서 요구되는 공정관리 와 품질 확보에 필요한 기초 실무 역량을 함양한다."}, {"grade": null, "semester": 2, "category": "전선", "title": "의료영상처리", "eng_title": "Biomedical Imaging Processing", "credit": "3-3-0", "overview": "X-ray, CT, MRI 및 초음파 등 주요 의료영상의 생성 원리와 영상 데이터의 구조 및 특성을 이해하고, 의료영상 분석에 필요한 영상 전처리, 잡음 제거, 영상 개 선 및 영상 분할 기법을 학습한다. 또한 의료영상의 특징 추출과 분석 및 시각 화 방법을 실습하고, 영상 기반 질병 진단과 AI 의료영상 분석 기술의 활용 가 능성을 이해하여 의료영상처리 분야의 기초 실무 역량을 함양한다."}, {"grade": null, "semester": 2, "category": "전선", "title": "바이오헬스데이터분석", "eng_title": "Biohealth Data Analysis", "credit": "3-3-0", "overview": "바이오헬스 분야에서 생성되는 생명정보, 임상정보, 유전체 정보 및 보건의료 데이 터의 유형과 특성을 이해하고, 데이터 수집·전처리·분석·시각화에 필요한 기 본적인 분석 기법을 학습한다. 또한 실제 바이오헬스 데이터를 활용한 분석 실 습을 통해 데이터 기반 의사결정과 문제해결 능력을 기르고, 산업 현장에서 요 구되는 데이터 활용 역량을 함양한다."}, {"grade": null, "semester": 2, "category": "전선", "title": "첨단약제학", "eng_title": "Advanced Pharmaceutics", "credit": "3-3-0", "overview": "의약품의 제형 설계와 제조 원리 및 약물전달시스템의 기본 개념을 이해하고, 나 노의약품·서방형 제제·표적 약물전달시스템 등 첨단 약제학 기술의 종류와 특 성을 학습한다. 또한 약물의 물리화학적 특성과 생체 내 전달 특성을 고려한 제 제 개발 및 평가 방법을 이해하고, 차세대 의약품 개발에 필요한 첨단 제제 설 계 역량을 함양한다."}, {"grade": null, "semester": 1, "category": "전선", "title": "의약품분석실무", "eng_title": "Practical Pharmaceutical Analysis", "credit": "3-3-0", "overview": "의약품의 원료 및 완제품에 대한 품질과 안전성을 평가하기 위해 필요한 정성·정 량분석의 기본 원리와 분석기기의 작동 원리를 이해하고, HPLC, GC, UV-Vis 등 주요 분석장비의 사용 방법을 학습한다. 또한 시료 전처리, 분석조건 설정, 시험 수행 및 결과 해석 과정을 실습하여 의약품의 품질시험과 분석업무에 필요한 기 기 활용 능력 및 실무 역량을 함양한다."}, {"grade": null, "semester": 1, "category": "전선", "title": "바이오헬스다학제융합실무", "eng_title": "Practical Multidisciplinary Convergence in Biohealth", "credit": "3-3-0", "overview": "Biohealth) 바이오헬스 산업의 복합적인 문제를 해결하기 위해 생명과학, 약학, 의공학, 보건 의료 및 인공지능 등 다양한 학문 분야의 지식과 기술을 융합하는 방법을 학습 한다. 또한 산업체 및 지역사회 수요를 반영한 융합 프로젝트와 사례 중심 실습 을 통해 전공 간 협업 능력을 강화하고, 실제 산업 현장에서 요구되는 융합형 문제해결 및 실무 적용 역량을 함양한다."}, {"grade": null, "semester": 1, "category": "전선", "title": "첨단의료기기·진단기술", "eng_title": "Advanced Medical Devices and Diagnostic Technologies", "credit": "3-3-0", "overview": "Technologies) 첨단의료기기의 종류와 기술적 특성 및 작동 원리를 이해하고, 체외진단기기, 분자 진단, 바이오센서, 현장진단기기 등 차세대 진단기술의 핵심 원리와 응용 분야를 학습한다. 또한 첨단의료기기 및 진단기술의 개발 동향과 임상적 활용 사례를 분석하고, 진단 정확도와 성능평가 및 기술 상용화에 필요한 기초 전문지식과 산업 활용 역량을 함양한다."}, {"grade": null, "semester": 1, "category": "전선", "title": "바이오헬스GMP", "eng_title": "BiohealthGMP", "credit": "3-3-0", "overview": "의약품 및 바이오의약품의 안전성과 유효성을 확보하기 위한 의약품 제조 및 품질 관리 기준(GMP)의 기본 원칙과 운영체계를 이해하고, 제조시설·제조공정·위생 관리·품질관리 등 주요 관리 요소를 학습한다. 또한 GMP 관련 규정과 현장 적 용 사례를 통해 제조 및 품질관리 과정에서 요구되는 기준 준수의 중요성을 이 해하고, 바이오헬스 산업 현장에 필요한 GMP 실무 역량을 함양한다."}, {"grade": null, "semester": 1, "category": "전선", "title": "글로벌바이오산업", "eng_title": "Global Biohealth Industry", "credit": "3-3-0", "overview": "글로벌 바이오산업의 발전 과정과 시장 구조, 주요 국가의 산업 정책 및 글로벌 기업의 기술개발 동향을 이해하고, 바이오의약품·첨단바이오·의료기기 등 주 요 산업 분야의 국제적 경쟁 환경을 학습한다. 또한 글로벌 시장 진출 사례와 해외 규제 및 산업 트렌드를 분석하여 국제적인 산업 환경에 대응할 수 있는 글 로벌 비즈니스 이해도와 미래 바이오산업 발전 방향에 대한 통찰력을 함양한다."}, {"grade": null, "semester": 1, "category": "전선", "title": "첨단물리약학", "eng_title": "Advanced Physical Pharmacy", "credit": "3-3-0", "overview": "의약품의 물리화학적 특성과 약물의 용해도, 용출, 확산, 안정성 및 상호작용 등 약물의 제제화와 품질에 영향을 미치는 주요 물리약학적 원리를 이해한다. 또한 물리화학적 특성에 따른 약물의 거동과 제형별 특성을 분석하고, 의약품의 안정 성 및 품질 향상을 위한 제제 설계와 평가에 필요한 기초 응용 역량을 함양한 다."}, {"grade": null, "semester": 1, "category": "전선", "title": "의약품품질보증", "eng_title": "Pharmaceutical Quality Assurance", "credit": "3-3-0", "overview": "의약품의 안전성과 유효성 및 일관된 품질 확보를 위한 품질보증(QA)의 개념과 의 약품 품질시스템의 구성 및 운영 원리를 이해하고, GMP 기반 품질보증 체계와 관련 규정을 학습한다. 또한 변경관리, 일탈관리, 시정 및 예방조치(CAPA), 내부 감사, 공급업체 관리 등 주요 품질보증 업무의 절차와 적용 사례를 통해 제약산 업 현장에 필요한 품질시스템 운영 역량을 함양한다."}, {"grade": null, "semester": 2, "category": "전선", "title": "의약품미생물검사", "eng_title": "Pharmaceutical Microbiological Testing", "credit": "3-3-0", "overview": "의약품의 미생물학적 안전성과 품질을 확보하기 위한 미생물 시험의 기본 원리와 관련 시험 기준 및 관리체계를 이해하고, 의약품 제조환경에서 발생할 수 있는 미생물 오염의 특성과 예방 방법을 학습한다. 또한 미생물 한도시험, 무균시험, 엔도톡신시험 및 환경모니터링 등 주요 미생물 검사 방법을 이해하고, 시험 결 과의 판정과 품질관리 실무에 필요한 분석 역량을 함양한다."}, {"grade": null, "semester": 2, "category": "전선", "title": "첨단바이오융합통합돌봄실무", "eng_title": "Integrated Care Practice through Advanced Biohealth Convergence", "credit": "3-3-0", "overview": "Biohealth Convergence) 고령화와 만성질환 증가에 따른 지역사회 통합돌봄의 필요성과 정책적 방향을 이 해하고, 첨단바이오 기술과 디지털헬스케어를 활용한 지역사회 중심의 건강관리 및 돌봄서비스 운영체계를 학습한다. 또한 고령자와 건강취약계층의 건강 및 돌 봄 수요를 파악하고, 바이오헬스 기술과 지역사회 자원을 연계한 통합돌봄 서비 스 기획 및 사례 중심 실습을 통해 현장 적용 역량을 함양한다."}, {"grade": null, "semester": 2, "category": "전선", "title": "의료기기설계·제조실무", "eng_title": "Medical Device Design and Manufacturing", "credit": "3-3-0", "overview": "의료기기의 설계 및 제조 전반에 대한 기본 원리와 개발 절차를 이해하고, 사용자 요구사항 분석, 제품 사양 설정, 설계 및 시제품 제작 등 의료기기 개발에 필요 한 주요 과정을 학습한다. 또한 제품의 성능평가와 설계 검증 및 제조공정 적용 을 위한 실습을 수행하고, 실제 산업 현장의 요구사항을 반영한 의료기기 개발 프로젝트를 통해 설계·제조 분야의 실무 문제해결 역량을 함양한다."}, {"grade": null, "semester": 2, "category": "전선", "title": "생체역학", "eng_title": "Biomechanics", "credit": "3-3-0", "overview": "인체의 구조와 움직임을 역학적 관점에서 이해하고, 인체에 작용하는 힘과 운동, 관절 및 근육의 기능, 생체조직의 물리적 특성 등 생체역학의 기본 원리를 학습 한다. 또한 보행 및 신체 움직임 분석과 생체역학적 평가 방법을 이해하고, 재활 의료기기, 보조기기 및 인공관절 등 의료기기 설계와 개발에 적용할 수 있는 기 초 분석 및 응용 역량을 함양한다."}, {"grade": null, "semester": 2, "category": "전선", "title": "바이오융합캡스톤디자인1", "eng_title": "Bio-Convergence Semiconductor Practical Capstone Design1", "credit": "3-3-0", "overview": "Capstone Design1) 바이오헬스 산업 및 지역사회에서 요구되는 다양한 문제와 산업체 수요를 파악하 고, 생명과학·의약학·공학·보건의료 등 다학제적 지식을 활용하여 창의적인 해결방안을 도출하는 프로젝트 중심 교과목이다. 팀별 협업을 통해 주제 선정, 문제 분석, 아이디어 발굴 및 기초 설계를 수행하고, 프로젝트 실행을 위한 계획 수립과 융합적 문제해결 역량을 함양한다."}, {"grade": null, "semester": 1, "category": "전선", "title": "바이오의약품개발", "eng_title": "Biopharmaceutical Development", "credit": "3-3-0", "overview": "항체의약품, 백신, 재조합 단백질 및 세포·유전자치료제 등 바이오의약품의 종류 와 특성 및 개발 원리를 이해하고, 후보물질 발굴부터 세포주 개발, 공정개발, 비임상·임상시험 및 인허가에 이르는 전반적인 개발 과정을 학습한다. 또한 바 이오의약품 개발의 주요 기술과 최신 산업 동향 및 개발 사례를 분석하여 바이 오의약품 연구개발과 생산 분야에서 요구되는 전문지식과 실무 역량을 함양한 다."}, {"grade": null, "semester": 1, "category": "전선", "title": "AI기반진단·예측", "eng_title": "AI-Based Diagnosis and Prediction", "credit": "3-3-0", "overview": "인공지능과 머신러닝 및 딥러닝 기술을 활용한 질병 진단과 건강위험 예측의 기본 원리를 이해하고, 의료영상·생체신호·임상정보 등 다양한 보건의료 데이터를 활용한 분석 및 예측 모델의 특성을 학습한다. 또한 AI 기반 진단 알고리즘의 적용 사례와 성능평가 방법을 이해하고, 예측 결과의 해석 및 활용 가능성을 탐 색하여 의료현장과 바이오헬스 산업에서 요구되는 AI 기반 진단·예측 역량을 함양한다."}, {"grade": null, "semester": 1, "category": "전선", "title": "바이오융합캡스톤디자인2", "eng_title": "Bio-Convergence Semiconductor Practical Capstone Design2", "credit": "3-3-0", "overview": "Capstone Design2) 바이오융합캡스톤디자인1에서 수립한 프로젝트 기획 및 설계 내용을 바탕으로 실 제 제품이나 서비스의 구현을 위한 개발 활동을 수행하고, 시제품 제작과 성능 평가 및 결과물 개선 과정을 학습한다. 또한 산업체 수요와 현장 적용 가능성을 고려하여 프로젝트를 완성하고, 결과 발표와 성과 평가를 통해 다학제적 협업 능력 및 현장 중심의 융합 문제해결 역량을 강화한다."}, {"grade": null, "semester": 1, "category": "전선", "title": "시험방법밸리데이션", "eng_title": "Test Method Validation", "credit": "3-3-0", "overview": "의약품의 품질시험에 사용되는 분석시험법의 정확성과 신뢰성을 확보하기 위한 시 험방법 밸리데이션의 개념과 관련 국제 가이드라인 및 평가 원리를 이해한다. 또한 특이성, 정확성, 정밀성, 직선성, 범위, 검출한계 및 정량한계 등의 주요 평 가항목을 학습하고, 분석시험법의 적합성 평가와 결과 해석 실습을 통해 품질시 험 분야의 전문성을 강화한다."}, {"grade": null, "semester": 2, "category": "전선", "title": "디지털헬스케어서비스개발·실무", "eng_title": "Digital Healthcare Service Development and Practice", "credit": "3-3-0", "overview": "(Digital Healthcare Service Development and Practice) 디지털헬스케어의 개념과 주요 기술 및 서비스 유형을 이해하고, 사용자 요구 분 석, 서비스 기획, 플랫폼 설계, 콘텐츠 개발 및 서비스 운영에 이르는 전반적인 개발 과정을 학습한다. 또한 모바일 헬스케어, 원격 건강관리 및 웨어러블 기기 등을 활용한 서비스 개발 실습을 통해 사용자 중심의 서비스 설계 능력과 디지 털헬스케어 산업 현장에 필요한 실무 역량을 함양한다."}, {"grade": null, "semester": 2, "category": "전선", "title": "바이오헬스법규", "eng_title": "Biohealth Regulation", "credit": "3-3-0", "overview": "바이오헬스 산업의 발전과 제품의 안전성 및 유효성 확보를 위해 적용되는 국내외 법률과 규제체계를 이해하고, 의약품·바이오의약품·의료기기 및 디지털헬스케 어 관련 주요 법규를 학습한다. 또한 제품의 연구개발, 제조, 품질관리, 인허가 및 유통 단계별 규제 요구사항과 적용 사례를 분석하여 산업 현장에서 필요한 법규 이해 및 규제 대응 역량을 함양한다."}], "tracks": ["제약바이오", "보건의료", "정밀의료·의료기기"], "totalCredits": 108}, {"id": "bio-wellness", "area": "첨단바이오", "name": "바이오웰니스학과", "eng": "Department of Bio-Wellness", "courses": [{"grade": null, "semester": null, "category": "전선", "title": "화장품·뷰티산업이해", "eng_title": "Cosmetic and Beauty Industry", "credit": "3-3-0", "overview": "화장품산업에 대한 개괄적인 이해와 더불어 화장품산업동향, 연구동향, 제품개발, 인허 가, 경제성 평가 등 학부과정에서 필요한 화장품산업 관련분야 전반에 걸친 기초 및 전문지식을 습득하도록 한다."}, {"grade": null, "semester": null, "category": "전선", "title": "화장품·뷰티소비자트렌드분석", "eng_title": "Beauty Consumer Trend Analysis", "credit": "3-3-0", "overview": "급변하는 국내외 뷰티 시장의 소비 패턴과 라이프스타일 변화를 파악하기 위해 소비자 행동 이론 및 시장조사 기법을 학습한다. 소셜 데이터, 구매 데이터 및 세대별·국가별 뷰티 트렌드 사례를 분석하여 표적 시장을 도출하고, 데이터 분석을 바탕으로 한 마케 팅 및 신제품 전략 수립 역량을 함양한다."}, {"grade": null, "semester": null, "category": "전선", "title": "메디컬피부과학실무", "eng_title": "Medical Dermatology and Practice", "credit": "3-3-0", "overview": "피부의 구조와 기능, 피부 유형별 특성 등 메디컬 피부과학의 기초를 학습한다. 화장품 과 피부미용 분야의 사례를 통해 피부 상태에 따른 관리 방법을 비교하고, 피부과학 지식을 실무에 적용하는 능력을 기른다."}, {"grade": 2, "semester": 1, "category": "전선", "title": "더마·메디컬뷰티실무", "eng_title": "Derma & Medical Beauty", "credit": "3-3-0", "overview": "피부 장벽 기능과 피부 질환의 병태생리학적 이해를 바탕으로 코스메슈티컬 및 병·의원 전용 더마 화장품의 특성과 적용 원리를 학습한다. 기능성 유효성분의 작용 기전과 피 부과적 시술 연계 뷰티 케어 실무 사례를 익혀 전문적인 더마·메디컬뷰티 분야의 실무 응용 능력을 배양한다."}, {"grade": 2, "semester": 1, "category": "전선", "title": "그린바이오기초이해", "eng_title": "Introduction to Green Bio", "credit": "3-3-0", "overview": "그린바이오 산업의 개념과 발전 동향을 이해하고, 식물·미생물 등 생물자원의 종류와 특 성 및 산업적 활용 분야를 학습한다. 생물자원 기반 천연물과 바이오소재의 기본 원리 를 이해하고, 바이오헬스 및 화장품 산업 등 다양한 분야에서의 활용 사례를 탐색함으 로써 그린바이오 분야의 기초 지식과 이해를 함양한다."}, {"grade": 2, "semester": 1, "category": "전선", "title": "화장품원료학", "eng_title": "Cosmetic Material Science", "credit": "3-3-0", "overview": "화장품 제조를 위한 처방 작성이 가능한 수준을 만들기 위해 화장품에 사용되는 모든 원료의 특성과 적용방법을 공부한다. 또한 제조된 화장품의 안정성을 확보할 수 있는 방법을 익히며 제조된 화장품의 특성과 사용법에 대해서 이해할 수 있다."}, {"grade": 2, "semester": 1, "category": "전선", "title": "화장품법규·인허가", "eng_title": "Cosmetic Regulation", "credit": "3-3-0", "overview": "화장품법 등 화장품 규제와 관련된 다양한 법률 및 규제에 대한 전반적인 지식함양과 제조, 유통, 안전관리, 품질관리 및 표시광고 등에 대한 규제 현황을 파악하고 우수화 장품 제조 및 품질관리기준 등 화장품 관련 법규의 전반적인 내용을 최신 사례를 통 하여 응용방안을 학습한다."}, {"grade": 2, "semester": 1, "category": "전선", "title": "화장품상품기획실무", "eng_title": "Cosmetic Product Planning", "credit": "3-3-0", "overview": "시장 기회 발굴부터 브랜드 컨셉 도출, 타깃 고객 설정, 원가 및 패키지 기획에 이르는 화장품 상품기획(BM)의 전 프로세스를 실무 중심으로 학습한다. 실제 히트 상품 사례 분석과 신제품 기획서 작성 실습을 통해 시장 경쟁력을 갖춘 화장품 상품을 기획하고 출시할 수 있는 실무 역량을 함양한다."}, {"grade": 2, "semester": 2, "category": "전선", "title": "화장품제조공정·설비", "eng_title": "Cosmetic Manufacturing Processes", "credit": "3-3-0", "overview": "본 교과목에서는 화장품을 구성하는 기능성 천연물 등 유효성분의 전달체계에 대한 이 론 교육을 비롯하여, 화장품 배합소재의 물리화학적 특성, 제품개발방법론, 반응공학 적·열역학적 공정해석을 다루고자 한다. 이러한 전공능력을 바탕으로 화장품 생산공정 의 설계 및 생산효율 증진을 위한 공정분석 능력을 배양할 수 있으며, 실무능력 강화 에 일조할 수 있다."}, {"grade": 2, "semester": 2, "category": "전선", "title": "AI피부진단·피부미용", "eng_title": "AI Skin Diagnosis & Esthetics", "credit": "3-3-0", "overview": "인공지능 영상 분석 및 광학 측정 기기를 활용한 정밀 피부 진단 원리와 피부 유형별 데이터 해석 방법을 학습한다. 진단 결과에 따른 문제성 피부 관리 기법과 에스테틱 실무 프로토콜을 연계하여 과학적 데이터에 기반한 맞춤형 피부미용 관리 역량을 함 양한다."}, {"grade": 2, "semester": 2, "category": "전선", "title": "생물자원과바이오소재의이해", "eng_title": "Biological Resources and Biomaterials", "credit": "3-3-0", "overview": "식물, 미생물 등 다양한 생물자원의 종류와 특성을 이해하고, 생물자원으로부터 유래하 는 바이오소재의 기본 개념과 산업적 활용 가능성을 학습한다. 천연물 및 바이오소재 의 주요 특성과 활용 분야를 탐색하고, 바이오헬스·화장품 등 관련 산업에서의 적용 사례를 통해 그린바이오 분야에 대한 기초 지식과 이해를 함양한다."}, {"grade": 2, "semester": 2, "category": "전선", "title": "AI·데이터기반화장품연구", "eng_title": "AI & Data Cosmetic Research", "credit": "3-3-0", "overview": "인공지능(AI)과 빅데이터 분석 기법을 화장품 연구개발 전반에 접목하는 원리와 방법론 을 학습한다. 원료 탐색, 처방 최적화, 피부 데이터 분석 등 실제 연구 사례를 중심으 로 데이터 기반 의사결정 과정을 익힘으로써 미래 스마트 뷰티 R&D 분야에 필요한 데이터 활용 및 연구 역량을 함양하고자 한다."}, {"grade": 2, "semester": 2, "category": "전선", "title": "화장품안전성평가·동물대체시험", "eng_title": "Cosmetic Safety & Alternative Testing", "credit": "3-3-0", "overview": "화장품 원료 및 완제품의 인체 안전성을 확보하기 위한 독성학적 평가 원리와 국내외 안전성 평가 규제를 학습한다. 특히 동물실험 금지 추세에 따른 인체 피부 모델, 세포 기반 시험법 등 최신 동물대체시험법의 원리와 적용 사례를 익혀 글로벌 규제에 대응 할 수 있는 안전성 검증 역량을 배양한다."}, {"grade": 2, "semester": 2, "category": "전선", "title": "디지털·소셜뷰티마케팅", "eng_title": "Digital & Social Beauty Marketing", "credit": "3-3-0", "overview": "SNS, 숏폼 영상, 인플루언서, 라이브 커머스 등 디지털 플랫폼을 활용한 최신 뷰티 마케 팅 전략과 콘텐츠 기획 기법을 학습한다. 디지털 소비자 여정 분석과 퍼포먼스 마케팅 사례 연구를 통해 브랜드 인지도를 높이고 실질적인 구매 전환을 이끌어내는 디지털 마케팅 실무 역량을 배양한다."}, {"grade": 3, "semester": 1, "category": "전선", "title": "AI기반맞춤형화장품개발", "eng_title": "AI Personalized Cosmetics", "credit": "3-3-0", "overview": "인공지능(AI) 기술을 활용한 맞춤형화장품의 개념과 원리를 이해하고, 피부 진단 및 소 비자 데이터를 기반으로 한 개인 맞춤형 화장품의 개발 과정을 학습한다. 또한 AI와 디지털 기술의 화장품 산업 적용 사례 및 관련 법규를 이해하여 미래 뷰티테크 산업 에 대한 기초 역량을 함양하고자 한다."}, {"grade": 3, "semester": 1, "category": "전선", "title": "그린바이오소재개발·응용", "eng_title": "Green Bio Material Development", "credit": "3-3-0", "overview": "식물·미생물 등 생물자원에서 유래한 천연물 및 바이오소재의 특성과 기능을 이해하고, 기능성 소재의 탐색·개발 및 응용 방법을 학습한다. 바이오소재의 추출과 분석, 기능성 평가 및 산업적 활용 사례를 중심으로 교육하여 화장품·바이오헬스 분야에 적용할 수 있는 소재 개발 및 응용 역량을 함양한다."}, {"grade": 3, "semester": 1, "category": "전선", "title": "기능성화장품소재개발실무", "eng_title": "Functional Cosmetic Materials", "credit": "3-3-0", "overview": "미백, 주름개선, 자외선차단 등 기능성 화장품 고시 원료 및 신규 천연·바이오 유래 기능 성 소재의 탐색과 효능 평가 과정을 실무 중심으로 학습한다. 소재의 추출·정제·안정 화 기술과 피부 세포 수준의 작용 기전 검증 실습을 통해 차세대 기능성 화장품 소재 를 개발할 수 있는 실무 역량을 배양한다."}, {"grade": 3, "semester": 1, "category": "전선", "title": "지속가능뷰티와ESG", "eng_title": "Sustainable Beauty & ESG", "credit": "3-3-0", "overview": "기후변화와 환경 규제 강화에 따라 화장품·뷰티 산업에서 요구되는 지속가능성과 ESG (환경·사회·지배구조) 경영의 핵심 개념을 이해한다. 친환경 원료 조달, 생분해성 패키 지 개발, 탄소 저감 공정 및 클린뷰티 인증 기준 등 국내외 산업 사례를 분석하여 지 속가능한 뷰티 비즈니스를 기획할 수 있는 전문 소양을 함양한다."}, {"grade": 3, "semester": 1, "category": "전선", "title": "화장품처방·제형개발실무", "eng_title": "Cosmetic Formulation Practice", "credit": "3-3-0", "overview": "화장품 제형 이론을 바탕으로 스킨케어, 메이크업 등 다양한 유형별 화장품의 배합 처방 을 설계하고 직접 제조하는 실무 교과목이다. 원료 간 상용성 검토, 유화·가용화 공정 제어 및 사용감 개선 실습을 통해 산업 현장에서 즉시 활용 가능한 처방 설계 및 제 형 개발 능력을 배양한다."}, {"grade": 3, "semester": 2, "category": "전선", "title": "화장품제형과학", "eng_title": "Cosmetic Formulation Science", "credit": "3-3-0", "overview": "화장품의 물리화학적 구조와 계면현상, 유변학적 특성을 이해하고 스킨케어·클렌징·메이 크업 등 주요 제형의 형성 원리를 과학적으로 학습한다. 에멀전, 겔, 분산계 등 제형별 안정화 메커니즘과 경피 흡수 원리를 탐구함으로써 고기능성·고안정성 화장품 개발을 위한 이론적 토대를 구축한다."}, {"grade": 3, "semester": 2, "category": "전선", "title": "화장품품질관리·분석실무", "eng_title": "Cosmetic QC & Analysis", "credit": "3-3-0", "overview": "화장품 원료 및 완제품의 품질 기준과 시험 규격을 이해하고, 이화학 분석, 미생물 한도 시험, 유효성분 함량 분석 등 주요 품질관리 기법을 실습한다. HPLC, GC 등 분석기 기 활용법과 품질 이상 원인 규명 과정을 익혀 화장품 품질보증(QA/QC) 현장에 필요 한 실무 분석 역량을 배양한다."}, {"grade": 3, "semester": 2, "category": "전선", "title": "천연물바이오소재품질관리·표준화실무", "eng_title": "Natural Biomaterial Quality Control", "credit": "3-3-0", "overview": "식물 및 미생물 등 생물자원에서 유래한 천연물 바이오소재의 품질 특성과 관리 원리를 이해하고, 소재의 안전성·유효성·균일성 확보를 위한 품질관리 및 표준화 방법을 학습 한다. 천연물 바이오소재의 주요 성분 분석, 품질 평가 및 관리 기준 설정 등 실무 중 심의 교육을 통해 바이오소재의 산업적 활용과 제품 개발에 필요한 전문역량을 함양 한다."}, {"grade": 3, "semester": 2, "category": "전선", "title": "화장품·뷰티캡스톤디자인1", "eng_title": "Beauty Capstone Design 1", "credit": "3-3-0", "overview": "전공 교과목을 통해 습득한 화장품·뷰티 분야의 기초 및 심화 이론을 바탕으로 산업 현 장의 실제 문제를 도출하고 해결 방안을 기획하는 팀 기반 프로젝트 교과목이다. 제품 컨셉 설정, 소재 및 제형 설계, 프로토타입 기획 과정을 수행하며 창의적 문제해결 능 력과 실무 협업 역량을 배양한다."}, {"grade": 4, "semester": 1, "category": "전선", "title": "cGMP및스마트제조실무", "eng_title": "cGMP & Smart Manufacturing", "credit": "3-3-0", "overview": "우수화장품 제조 및 품질관리기준(cGMP)과 ISO 22716의 핵심 요구사항을 이해하고, 제 조 현장의 위생·품질·문서 관리 실무를 학습한다. 더불어 자동화 설비, IoT, 데이터 모 니터링 기반의 스마트 팩토리 운영 사례를 익혀 첨단 화장품 생산 현장에 적합한 품 질 및 공정 관리 역량을 함양한다."}, {"grade": 4, "semester": 1, "category": "전선", "title": "첨단바이오융합·제품개발", "eng_title": "Advanced Bio Convergence", "credit": "3-3-0", "overview": "첨단바이오기술과 그린바이오 소재의 융합 원리를 이해하고, 마이크로바이옴 등 첨단 바 이오기술을 활용한 기능성 소재 및 제품 개발 과정을 학습한다. 바이오소재의 융합·응 용 기술과 제품화 전략을 바탕으로 화장품 및 바이오헬스 산업의 신제품 개발 사례를 분석하고, 산업 수요에 기반한 융합형 제품 개발 역량을 함양한다."}, {"grade": 4, "semester": 1, "category": "전선", "title": "화장품·뷰티캡스톤디자인2", "eng_title": "Beauty Capstone Design 2", "credit": "3-3-0", "overview": "캡스톤디자인1에서 도출한 기획안과 기초 설계를 바탕으로 시제품 제작, 품질 및 효능 검증, 사업화 전략 수립까지 전 과정을 완수하는 심화 실무 프로젝트 교과목이다. 산 업체 멘토링 및 결과물 평가를 통해 현장 맞춤형 실무 능력을 완성하고 화장품·뷰티 전문 인력으로서의 종합적인 문제해결 역량을 강화한다."}, {"grade": 4, "semester": 2, "category": "전선", "title": "뷰티브랜드창업·글로벌커머스", "eng_title": "Beauty Startup & Global Commerce", "credit": "3-3-0", "overview": "화장품·뷰티 분야의 1인 및 스타트업 창업을 위한 비즈니스 모델 수립, OEM/ODM 생 산 연계, 지식재산권 관리 등 창업 실무 전반을 학습한다. 또한 해외 역직구 플랫폼, K-뷰티 글로벌 유통 채널 및 크로스보더 이커머스 운영 전략을 익혀 글로벌 시장 진 출이 가능한 실전 창업 역량을 함양하고자 한다."}, {"grade": 4, "semester": 2, "category": "전선", "title": "화장품효능·임상평가실무", "eng_title": "Cosmetic Efficacy & Clinical Evaluation", "credit": "3-3-0", "overview": "화장품의 미백, 주름개선, 보습, 피부진정 등 주요 기능성 및 효능을 과학적으로 입증하 기 위한 인체적용시험 설계와 평가 방법을 학습한다. 피부 측정 기기를 활용한 임상 데이터 수집, 통계 분석 및 결과보고서 작성 실무를 익혀 객관적 근거 기반의 효능 검 증 전문 역량을 함양한다."}], "tracks": ["화장품·뷰티", "그린바이오"], "totalCredits": 84}, {"id": "semi-display", "area": "차세대반도체·디스플레이", "name": "반도체디스플레이학과", "eng": "Department of Semiconductor and Display", "courses": [{"grade": null, "semester": null, "category": "전선", "title": "기초전기전자", "eng_title": "Basic Electrical Electronics", "credit": "3-3-0", "overview": "전기전자공학의 기초가 되는 전류, 전압, 저항의 개념에 대하여 이해하고, 이를 바탕으 로 수동소자인 저항체, 커패시터, 인덕터의 기본 개념을 이해함. 또한 수동소자로 이루 어진 회로의 기본 개념인 키르히호프 법칙을 이해하고, 이를 확장하여 RL회로, RC회 로, RLC회로 등을 동작 원리 및 주요 개념을 이해함."}, {"grade": null, "semester": null, "category": "전선", "title": "반도체개론", "eng_title": "Introduction to Semiconductors", "credit": "3-3-0", "overview": "반도체 산업 전반에 대한 기초적 이해를 바탕으로 반도체의 기본 원리와 주요 재료, 장비, 공정 및 소자의 핵심 개념을 학습하는 것을 목표로 한다. 학생들은 반도체의 구 조와 동작 원리를 비롯하여 제조 과정과 응용 분야에 대한 기초 지식을 습득하게 되 며 이를 통해 시스템반도체 관련 전공 학습에 필요한 기초 역량을 갖출 수 있다."}, {"grade": null, "semester": null, "category": "전선", "title": "컴퓨터구조", "eng_title": "Computer Architecture", "credit": "3-3-0", "overview": "컴퓨터 구조는 운영체제, 컴파일러, 네트워크 등 다양한 컴퓨터 공학 분야의 기초임. 효율적인 프로그래밍과 시스템 설계를 위해 컴퓨터 구조에 대한 이해가 필수적임. 컴 퓨터의 주요 구성 요소인 중앙처리장치, 메모리, 입출력 장치, 시스템 버스 등의 기본 개념을 이해하고, 명령어 싸이클, 파이프라인 등의 컴퓨터 동작 원리를 이해함."}, {"grade": null, "semester": 1, "category": "전선", "title": "반도체디스플레이전자회로", "eng_title": "Electronic Circuits for Semiconductor and display", "credit": "3-3-0", "overview": "다이오드, 트랜지스터 및 연산증폭기의 동작 원리를 이해하고, 바이어스 회로와 증폭 회로 등 기본 전자회로를 해석한다. 반도체 신호처리 회로와 디스플레이 화소 구동 회 로의 사례를 통해 소자 특성이 회로 동작에 미치는 영향을 학습한다."}, {"grade": null, "semester": 1, "category": "전선", "title": "반도체재료과학", "eng_title": "Semiconductor Materials Science", "credit": "3-3-0", "overview": "반도체 재료의 결정구조, 결함 및 전자 밴드 구조를 이해하고, 재료의 조성과 미세구 조가 전기적·광학적·열적 특성에 미치는 영향을 학습한다. 실리콘, 화합물 반도체, 절 연막 및 금속 배선 재료의 특성을 비교하고, 소자 구조와 공정 조건에 따른 재료 선정 기준을 살펴본다."}, {"grade": 2, "semester": 1, "category": "전선", "title": "반도체패키징", "eng_title": "Semiconductor Packaging", "credit": "3-3-0", "overview": "반도체 칩의 보호와 전기적 연결 및 방열을 위한 패키징의 역할을 이해한다. 다이 접 합, 와이어 본딩, 플립칩 접합, 몰딩 등 주요 조립 공정과 패키지 구조별 특성을 학습 하고, 전기적 성능, 열 특성 및 신뢰성 요구사항을 고려한 패키지 선정 사례를 살펴본 다."}, {"grade": 2, "semester": 1, "category": "전선", "title": "디스플레이공학개론", "eng_title": "Introduction to Display Engineering", "credit": "3-3-0", "overview": "디스플레이의 기본 구조와 영상 표시 원리를 이해하고, LCD와 OLED 등 주요 디스플 레이의 발광 또는 광 변조 방식과 구동 원리를 비교한다. 박막트랜지스터, 화소 배열 및 구동회로의 역할을 학습하고, 해상도, 휘도, 명암비 및 색 재현 등 주요 성능 지표 를 살펴본다."}, {"grade": 2, "semester": 1, "category": "전선", "title": "반도체장비", "eng_title": "Semiconductor Equipments", "credit": "3-3-0", "overview": "반도체 장비는 소자 제작 공정에서 중요한 역할을 하며, 반도체 칩의 품질과 성능에 직접적인 영향을 미친다. 반도체 주요 공정에 사용되는 노광 장비, 에칭 장비, 증착 장 비, 세정 장비, 이온주입 및 열처리 장비 등의 동작 원리를 학습하고, 이를 통하여 반 도체 공정에 응용할 수 있는 능력을 향상함."}, {"grade": 2, "semester": 1, "category": "전선", "title": "반도체공정", "eng_title": "Semiconductor Fabrication Process", "credit": "3-3-0", "overview": "반도체 공정은 반도체 칩을 제조하는 일련의 복잡한 과정으로, 주로 전공정과 후공정 으로 나뉘게 됨. 본 과정에서는 이온주입공정, 확산공정, 증착공정, 포토공정, 식각공정 등의 반도체 전공정에 대한 이해와 각 공정에 적용되는 장비에 대해 학습함."}, {"grade": 2, "semester": 1, "category": "전선", "title": "반도체디스플레이논리회로", "eng_title": "Logic Circuits for Semiconductor and Display", "credit": "3-3-0", "overview": "불 대수와 논리 게이트의 원리를 바탕으로 조합논리회로와 순차논리회로를 설계하고 분석한다. 멀티플렉서, 플립플롭, 레지스터, 카운터 등의 동작을 학습하고, 반도체 디지 털 시스템과 디스플레이 구동 제어에 적용되는 논리회로 사례를 살펴본다."}, {"grade": 2, "semester": 1, "category": "전선", "title": "반도체소자특성실험", "eng_title": "Semiconductor Device Characteristics Experiment", "credit": "3-3-0", "overview": "도핑을 통하여 n-형 및 p-형 반도체를 만드는 원리를 이해하고, 이를 바탕으로 주요 반도체 소자인 다이오드와 트랜지스터의 종류와 그 동작 특성을 이해함. 이론적인 이 해를 바탕으로 실제 다이오드 및 트렌지스터의 소자 특성을 측정 장비를 이용하여 측 정하고 이를 해석하는 능력을 갖도록 함"}, {"grade": 2, "semester": 2, "category": "전선", "title": "반도체소자", "eng_title": "Semiconductor Device", "credit": "3-3-0", "overview": "반도체 소자는 다양한 전자 기기의 핵심 구성 요소로 사용되며, 그 종류와 기능은 매 우 다양함. 도핑을 통하여 n-형 및 p-형 반도체를 만드는 원리를 이해하고, 이를 바탕 으로 주요 반도체 소자인 다이오드와 트랜지스터의 종류와 그 동작 특성을 이해함"}, {"grade": 2, "semester": 2, "category": "전선", "title": "반도체테스트기초", "eng_title": "Basic Semiconductor Test", "credit": "3-3-0", "overview": "반도체테스트는 패키지 공정 전후에 반도체 제품의 다양한 특성을 평가하여 품질과 신뢰성을 확보할 수 있도록 하는 과정임. 이 과목에서는 반도체 테스트의 종류 및 테 스트 장비, 테스트 프로그램의 전반을 학습함."}, {"grade": 2, "semester": 2, "category": "전선", "title": "반도체패키지기초", "eng_title": "Basic Semiconductor Package", "credit": "3-3-0", "overview": "본 과정에서는 반도체 후공정을 이해하기 위한 입문 과정으로 반도체 후공정의 기초 내용을 학습함. 반도체 소자 평가의 기초가 되는 저항, 커패시터, 다이오드, 트렌지스 터 등의 특성을 이해함. 또한 패키지에 사용되는 다양한 금속, 세라믹, 고분자 재료의 기초이론을 학습함."}, {"grade": 2, "semester": 2, "category": "전선", "title": "반도체‧디스플레이패키징", "eng_title": "Semiconductor and Display Packaging", "credit": "3-3-0", "overview": "반도체 칩과 디스플레이 모듈의 패키징 구조 및 조립 공정을 비교하고, 패키지 기판과 접합 재료, 전기적 접속 및 봉지 기술의 역할을 학습한다. 디스플레이 구동 칩 실장과 모듈 조립 사례를 통해 열·기계적 신뢰성과 제품 요구사항이 패키징 방식에 미치는 영 향을 이해한다."}, {"grade": 2, "semester": 2, "category": "전선", "title": "기초회로실험", "eng_title": "Basic Circuit Experiments", "credit": "3-3-0", "overview": "전기회로와 전자회로의 해석과 설계에 관한 기초이론을 학습하고, 이를 확장시켜 다이 오드(diode), 쌍극성 접합트랜지스터(BJT), 전계효과 트랜지스터(FET) 등의 반도체 소자 의 특성을 이해함. 또한, 이러한 소자로 구성된 전자회로의 해석과 설계에 관한 기초 이론을 학습함. 단극성 다이오드트랜지스터의 특성, 증폭기의 주파수 특성 등을 실험 을 통하여 익히고, 실험결과 및 오차를 고찰함. 또한, 전기소자, 다이오드 및 트랜지스 터 등을 이용한 응용 회로를 제작함."}, {"grade": 2, "semester": 2, "category": "전선", "title": "반도체실습프로젝트1", "eng_title": "Semiconductor Practice Project Ⅰ", "credit": "3-3-0", "overview": "반도체 소자, 회로 또는 공정과 관련된 주제를 선정하고, 실습 목표와 수행 절차를 수 립한다. 팀별로 설계, 시뮬레이션, 제작 또는 측정을 수행하고, 실습 결과를 분석하여 후속 프로젝트에서 보완할 사항을 도출한다."}, {"grade": 2, "semester": 2, "category": "전선", "title": "디지털집적회로설계", "eng_title": "Digital IC Design", "credit": "3-3-0", "overview": "디지털 IC회로의 설계를 위해 HDL 코딩, 시뮬레이션을 거쳐 넷리스트 및 논리합성을 통해 회로를 구성하고 배치한 다음, 배선한 후 검증 과정을 학습함. Verilog를 이용한 디지털 집적회로 설계 및 논리합성에 대해 학습하며, 디지털 IC 레이아웃 작업도 학습 함."}, {"grade": 2, "semester": 1, "category": "전선", "title": "아날로그집적회로설계", "eng_title": "Analog IC Design", "credit": "3-3-0", "overview": "아날로그 집적회로의 설계 과정과 아날로그 회로들을 공부하고, 검증용 툴(CAD)을 이 용하여 다양한 회로를 설계함. 구성 회로의 수치 해석과 시뮬레이션을 통한 해석 간의 차이를 비교 및 분석함. 설계 후단 과정인 레이아웃 설계까지 연계한 학습을 통해 다 양한 아날로그 집적회로의 설계에 응용할 수 있도록 학습함."}, {"grade": 2, "semester": 1, "category": "전선", "title": "재료분석학", "eng_title": "Material Analysis", "credit": "3-3-0", "overview": "화학조성과 미세조직의 분석에 필요한 광학현미경, X-ray 회절, 주사전자현미경, 투과 전자현미경, 발광분광분석법 등의 다양한 재료 분석장치에 대한 원리를 학습함. 이러 한 분석 방법들을 이용하여 재료의 기계적, 화학적, 물리적 특성을 이해하고, 재료의 성능을 최적화하는 데 중요한 역할을 할 수 있도록 함."}, {"grade": 3, "semester": 1, "category": "전선", "title": "반도체테스트기술실무", "eng_title": "Semiconductor Test Technology Training", "credit": "3-3-0", "overview": "반도체 테스트 공정, 테스트 방법에 대한 이해를 토대로 반도체 테스트 공정 장비 운 용 및 프로그래밍 기술을 학습하고 훈련함."}, {"grade": 3, "semester": 1, "category": "전선", "title": "반도체패키지기술실무", "eng_title": "Semiconductor Package Technology Training", "credit": "3-3-0", "overview": "반도체 패키지의 종류와 제조공정의 이해를 토대로 반도체 패키지 공정 장비 운용 및 프로그래밍 기술을 학습하고 훈련함."}, {"grade": 3, "semester": 1, "category": "전선", "title": "AI반도체", "eng_title": "AI Semiconductor", "credit": "3-3-0", "overview": "뉴로모픽 소자들을 이해하고, 이를 이용해 인공지능 하드웨어를 효과적으로 설계하는 방법을 학습함. 먼저 인공신경망과 다양한 딥러닝(deep learning) 알고리즘을 살펴보 고, 현재 컴퓨터 하드웨어에서 이들이 수행되는 과정을 이해함. 현재 컴퓨터 하드웨어 에서 비효율의 원인을 학습하고, 이를 개선하기 위해 뉴로모픽 소자가 지녀야 할 특성 들을 이해함. 비휘발성 메모리와 휘발성 메모리에 대한 이론을 복습하고, 각 메모리 특성을 활용한 뉴로모픽 시스템 구현 방법에 대해 학습함."}, {"grade": 3, "semester": 1, "category": "전선", "title": "디지털시스템설계:HDL", "eng_title": "Digital System Design:HDL", "credit": "3-3-0", "overview": "고속 연산 회로, CPU 구조, 메모리 설계 등에서 중요한 역할을 하는 디지털시스템 설 계의 기본 원리를 이해함. 디지털시스템 설계의 기본 과정인 요구사항 분석, 시스템 구조 설계, 논리회로 설계, 시뮬레이션, 테스트 및 디버깅, 하드웨어 구현 등의 개념을 이해함. 디지털 회로를 모델링하고 시뮬레이션하는데 사용되는 하드웨어 기술 언어인 Verilog HDL에 대한 기본 문법에 대하여 학습하고, Verilog를 사용하여 디지털 회로 의 모델링 방법을 배움."}, {"grade": 3, "semester": 1, "category": "전선", "title": "반도체전자회로실험", "eng_title": "Semiconductor Electronic Circuits Experiment", "credit": "3-3-0", "overview": "FET 증폭회로, n단 증폭회로, 증폭기의 주파수 특성, 트랜지스터의 고주파 특성, 차동 증폭기, 기본 OP Amp 회로 등을 실험과 시뮬레이션을 병행한 교육을 통하여 아날로 그 증폭회로의 해석과 응용 능력을 배양함."}, {"grade": 3, "semester": 2, "category": "전선", "title": "임베디드시스템설계", "eng_title": "Embedded System Design", "credit": "3-3-0", "overview": "임베디드 시스템 소프트웨어 개발의 필수 요소인 Processor, Memory Subsystem, Bus, I/O, Firmware, Hardware-Software Co-Design 기법 등을 학습함. RISC 기반의 기본 임베디드시스템 플랫폼에서 강의 내용과 관련된 설계와 실습을 병행함."}, {"grade": 3, "semester": 2, "category": "전선", "title": "메모리반도체", "eng_title": "Semiconductor Memory Device", "credit": "3-3-0", "overview": "DRAM/SRAM/NAND 등의 메모리 소자의 공정기술 및 회로기술을 학습함. 현재 주 로 사용되는 반도체 메모리 소자들의 구조와 동작 특성을 살펴보고, 현재 사용되는 메 모리소자의 단점을 개선하기 위해 개발되고 있는 차세대 메모리 소자인 FRAM, MRAM, PRAM, ReRAM 등의 원리를 배움."}, {"grade": 3, "semester": 2, "category": "전선", "title": "반도체테스트프로그래밍", "eng_title": "Semiconductor Test Programming", "credit": "3-3-0", "overview": "프로그램 구성의 기본단위인 알고리즘의 이해, 알고리즘의 분석 및 프로그램 작성방법 을 학습함. 반도체 소자의 특성평가 계획에 기반하여 측정 장비에 적합한 프로그램을 작성하고, 수정을 통하여 최적화된 측정 프로그램을 구현할 수 있는 능력을 습득함."}, {"grade": 3, "semester": 2, "category": "전선", "title": "반도체실습프로젝트2", "eng_title": "Semiconductor Practice Project Ⅱ", "credit": "3-3-0", "overview": "반도체실습프로젝트1에서 수행한 실습을 바탕으로 설계나 공정 조건을 개선하고, 수정 한 결과물의 특성과 성능을 검증한다. 측정 결과와 설계 목표를 비교하여 오차 및 불 량 원인을 분석하고, 개선 과정과 검증 결과를 기술보고서와 발표로 정리한다."}, {"grade": 4, "semester": 2, "category": "전선", "title": "반도체실무캡스톤디자인1", "eng_title": "Semiconductor Practical Capstone Design1", "credit": "3-3-0", "overview": "반도체 분야의 실무 중심 프로젝트를 수행하는 캡스톤디자인 과목으로 팀을 이루어 반도체 공정, 설계, 테스트 등의 주제를 기반으로 산업체와 연계한 과제를 통해 실무 능력을 향상 및 프로젝트 기획, 수행 등 전 과정을 경험하는 것을 목표로 한다."}, {"grade": 4, "semester": 1, "category": "전선", "title": "소자공정시뮬레이션", "eng_title": "Simulation for Device & Process Design", "credit": "3-3-0", "overview": "TCAD는 반도체 기술의 연구 개발에 필수적인 도구로, 공정과 소자의 성능을 예측하 고 최적화하는 데 중요한 역할을 수행함. 본 과정은 TCAD 상용 소프트웨어를 활용하 여 단위공정 및 소자를 설계하고 그 시뮬레이션 결과를 분석하는 기법을 학습함."}, {"grade": 4, "semester": 1, "category": "전선", "title": "VLSI시스템", "eng_title": "VLSI Systems", "credit": "3-3-0", "overview": "CMOS 회로의 특성을 분석하고, CMOS를 이용한 논리회로의 래이아웃 설계를 학습함. FPGA(Field Programmable Gate Array), Gate Array, Standard-cell, Full-custom 방식 설계를 공부하고, DRC/ERC 설계 검증에 대해 학습함. VLSI 설계의 필수인 VHDL(VHSIC Hardware Description Language)와 HDL 언어에 대해서 배우고, 다양 한 형태의 Adder, ALU, Multiplier 등의 CMOS subsystem 설계를 학습함."}, {"grade": 4, "semester": 2, "category": "전선", "title": "초집적반도체소자", "eng_title": "Nano-scale Device Physics", "credit": "3-3-0", "overview": "본 과정에서는 나노미터 크기의 전자 소자들이 작동하는 원리와 특성을 학습함. 기본 소자인 트렌지스터 (MOSFET)의 구동 원리에 대해서 학습하고, 반도체 소자가 나노 크기로 소형화, 집적화되면서 발생하는 특정 현상들에 대해서 배우고, 미래 소자들에 필요한 기술"}, {"grade": 4, "semester": 2, "category": "전선", "title": "반도체실무캡스톤디자인2", "eng_title": "Semiconductor Practical Capstone Design2", "credit": "3-3-0", "overview": "학생과 산업체가 협업하여 반도체 관련 문제 해결을 위한 설계 고도화, 시제품 제작, 성능 평가 및 결과 분석을 수행한다. 또한 산업체 멘토링과 프로젝트 발표를 통하여 실무 역량을 강화하는 것을 목표로 한다."}], "tracks": ["반도체 설계", "반도체 디스플레이·소자공정", "반도체 패키징"], "totalCredits": 102}, {"id": "energy-mobility", "area": "첨단배터리·모빌리티", "name": "에너지모빌리티학과", "eng": "Department of Energy and Mobility", "courses": [{"grade": null, "semester": null, "category": "전선", "title": "기초프로그래밍", "eng_title": "Computer Programming", "credit": "3-3-0", "overview": "Java와 C++ 언어를 이용한 객체지향 프로그래밍을 학습한다. 학생들은 Java와 C++의 기초 및 API에 대하여 배우고, Java와 C++를 이용하여 실제 문제를 제대로 풀 수 있 도록 바르게 동작하고 질 좋은 객체지향 소프트웨어를 작성하는 방법에 대하여 학습 한다."}, {"grade": null, "semester": null, "category": "전선", "title": "배터리에너지개론", "eng_title": "Introduction to Battery Energy", "credit": "3-3-0", "overview": "물리화학적 지식을 토대로 전기화학 공정의 원리와 공업적 응용을 다루어 생산 활동 을 할 때 제기될 전기화학적 문제를 해결할 수 있는 기초능력을 기르도록 한다. 또한 전기화학에 기반한 에너지 산업에 대한 개괄적인 소개로 에너지 분야에 필요한 소재 에 관련된 정보와 지식을 획득한다."}, {"grade": null, "semester": null, "category": "전선", "title": "배터리화학실험1", "eng_title": "Experiment for Battery 1", "credit": "3-3-0", "overview": "배터리 화학실험에 필요한 시약의 제조 및 기본기구 취급 등 실험에 기본적인 사항을 숙지하게 하며, 화학적 기본 개념을 이해하기 위한 다양한 실험을 실시한다."}, {"grade": null, "semester": 1, "category": "전선", "title": "이차전지재료과학", "eng_title": "Materials Science of Secondary Battery", "credit": "3-3-0", "overview": "재료의 화학, 물리 및 공학적 성질은 재료의 내부적 미세구조와 거시구조에 의하여 정 해진다. 본 강의에서는 금속재료, 무기재료 및 고분자 재료에 대한 물성과 구조사이의 원리를 이해하는데 필요한 기초적인 이론을 체계적으로 다룬다."}, {"grade": null, "semester": 1, "category": "전선", "title": "전기전자공학1", "eng_title": "Electrical and Electronic Engineering 1", "credit": "3-3-0", "overview": "여러 가지 전력변환 유형에 따른 전력변환장치의 회로 구조와 응용분야에 대하여 살 펴보고 전력변환 회로들의 유형별 동작특성에 대하여 이해할 수 있도록 한다. 전기회 로 및 전력공학, 전력전자공학의 기초를 포함한다."}, {"grade": 2, "semester": 1, "category": "전선", "title": "전기전자실험1", "eng_title": "Electrical and Electronic Experiment 1", "credit": "3-3-0", "overview": "전력변환기기기의 표준과 고객의 요구사항을 검토하고, 그 용도에 가장 적절한 방식의 토폴로지, 제어방식을 결정하여 해당 전력변환 회로를 설계 및 제작할 수 있는 능력을 배양하도록 한다. 전기회로를 구성하는 회로소자(저항, 인덕터, 커패시터)와 키르히호프 법칙 (전압 및 전류법칙)을 기반으로 한 DC/AC 회로 및 다양한 회로 해석 방법을 배 운다."}, {"grade": 2, "semester": 1, "category": "전선", "title": "회로이론", "eng_title": "Circuit Theory", "credit": "3-3-0", "overview": "회로이론에 대한 기본개념과 물리적 개념에 익숙해지는 것으로 전기회로해석을 위한 기초 해석과 기본적인 이론을 수학적으로 적용하는 법을 학습한다."}, {"grade": 2, "semester": 1, "category": "전선", "title": "배터리화학", "eng_title": "Battery Chemistry", "credit": "3-3-0", "overview": "일차전지, 이차전지, 태양전지, 연료전지와 관련된 전지개요, 에너지저장소재의 개발 및 공정과 관련된 전기화학적 지식을 함양하고 응용하는 법을 학습하며, 이를 바탕으 로 차세대 에너지저장기술 개발과 관련된 포괄적 이해능력을 배양한다."}, {"grade": 2, "semester": 1, "category": "전선", "title": "배터리화학실험2", "eng_title": "Experiment for Battery 2", "credit": "3-3-0", "overview": "배터리화학실험1을 바탕으로 배터리와 관련한 기본 화학 개념을 파악하고 실험의 기 본적인 사항을 이해하고, 화학실험에 필요한 시약의 제조 및 기구 활용을 적절히 수행 할 수 있도록 한다."}, {"grade": 2, "semester": 1, "category": "전선", "title": "이차전지복합재료기초이론", "eng_title": "Basic Theories of Secondary Battery Composite Materials", "credit": "3-3-0", "overview": "Theories of Secondary Battery Composite Materials) 산업의 발달과 더불어 복합재료의 중요성이 강조되고 있다. 복합재료의 기본개념에서 출발하여 산업체에서 응용되고 있는 다양한 복합재료들을 소개하고, 새로운 응용분야 에 대한 재료 적용기술을 함양할 수 있도록 재료의 복합화 및 다기능화를 위한 설계 개념, 제조기술, 평가기법에 대해 이해한다."}, {"grade": 2, "semester": 2, "category": "전선", "title": "이차전지이해", "eng_title": "Understanding the Secondary Battery", "credit": "3-3-0", "overview": "이차전지는 전기화학 반응에 의해 화학에너지를 저장하여 전기에너지로 변환하여 사 용케 하는 장치로, 소형 모바일 소자를 비롯해, 전기자동차, ESS 등 중대형 응용분야로 확대되고 있다. 이차전지 원리의 전반적인 지식을 이해한다."}, {"grade": 2, "semester": 2, "category": "전선", "title": "전기전자공학2", "eng_title": "Electrical and Electronic Engineering 2", "credit": "3-3-0", "overview": "전기전자 공학 1을 바탕으로 전기회로 및 전력공학, 전력전자공학의 기초를 바탕으로 반도체 스위칭 소자를 이용한 전력변환 회로들의 유형 및 입출력 특성에 따른 회로구 성 능력을 배양해 감으로써 실무적인 회로 적용 및 활용 능력을 키워 나갈 수 있도록 한다."}, {"grade": 2, "semester": 2, "category": "전선", "title": "전기전자실험2", "eng_title": "Electrical and Electronic Experiment 2", "credit": "3-3-0", "overview": "전기전자 실험 1을 바탕으로 전기회로를 구성하는 회로소자(저항, 인덕터, 커패시터)와 키르히호프 법칙 (전압 및 전류법칙)을 기반으로 한 DC/AC 회로 및 다양한 회로 해 석 방법에 대해 이해한다. 이와 더불어 전기적인 공진의 개념을 바탕으로 주파수 선택 특성을 갖는 필터회로에 대해서 공부하고, 연산 증폭기 및 응용 등 전기회로에 대한 폭넓은 지식을 함양한다. 또한, 기본적인 실험을 통하여 회로 구성, 측정 및 분석에 대 한 기본 지식을 습득한다."}, {"grade": 2, "semester": 2, "category": "전선", "title": "EV자동차이해와활용", "eng_title": "Understanding and Utilizing EV Cars", "credit": "3-3-0", "overview": "차량의 운전에 필요한 구동력과 그 구동력을 제공할 수 있는 핵심 부붐인 구동계와 에너지 저장계의 구성에 대해 이해한다. 동계화 에너지 저장계와 조합을 통한 다양한 하이브리드 차량의 구성과 전지자동차 구성에 대해 학습한다."}, {"grade": 2, "semester": 2, "category": "전선", "title": "Python프로그램활용", "eng_title": "Utilizing Python programs", "credit": "3-3-0", "overview": "Python 프로그램의 문법 학습을 통하여 기초적인 코딩 능력을 키우며, 이를 바탕으로 실제공학문제를 해결할 수 있는 능력을 배양하는 것을 목표로 한다."}, {"grade": 2, "semester": 2, "category": "전선", "title": "에너지전기화학", "eng_title": "Energy Electrochemistry", "credit": "3-3-0", "overview": "에너지 기술의 이해에서 필수적인 전기화학적 반응에 대한 공학적 이해를 목적으로 하며, 이를 위해서 전기화학 셀, 전극 전위, 전극·용해간 계면, 전해질 용액, 전기 전도 와 확산 등에 대한 원리를 이해한다."}, {"grade": 2, "semester": 2, "category": "전선", "title": "이차전지CAD", "eng_title": "Secondary Battery CAD", "credit": "3-3-0", "overview": "CAD tool 활용을 통해 제도의 기본 원칙과 투상도를 이해하고, 투상도를 통한 도면을 해석할 수 있다. 3차원 설계, 부품모델링을 통한 설계를 숙지한다."}, {"grade": 2, "semester": 2, "category": "전선", "title": "이차전지소재분석실무", "eng_title": "Practical Analysis of Secondary Battery Materials", "credit": "3-3-0", "overview": "소재의 성분과 미세구조 및 다양한 성질을 이해하는데 필요한 분석법들에 대해 학습 한다. 또한 물리적, 화학적 방법을 이용해 재료의 여러 특성들을 평가하는 법에 대해 알아본다. 이와 함께 실제 재료를 분석 및 평가해봄으로써 공학 실무에 필요한 기술, 방법, 도구 등의 활용능력을 키우고자 한다."}, {"grade": 2, "semester": 1, "category": "전선", "title": "이차전지재료열역학", "eng_title": "Thermodynamics of Secondary Battery Materials", "credit": "3-3-0", "overview": "소재를 다루는 학문 분야의 기초인 에너지, 각종 에너지 간 상호 관계 및 재료의 상변 태시 일어나는 여러 열역학 함수의 변화와 이로 인한 재료의 구조, 성질 등의 상관관 계를 학습한다. 또한 열역학 법칙들의 원리와 재료의 상평형 거동과 상태도와 화학반 응의 평형과 전기화학반응의 기초를 공부한다."}, {"grade": 2, "semester": 1, "category": "전선", "title": "이차전지제조공정및분석", "eng_title": "Secondary Battery Manufacturing Processes and Analysis", "credit": "3-3-0", "overview": "Battery Manufacturing Processes and Analysis) 이차전지의 원리를 전기화학적으로 이해하고, 이차전지의 특성과 성능에 대하여 전기 화학적 분석기술을 습득하고, 전지 평가 및 분석에 활용할 수 있도록 하며, 최신기술 에 대한 정보 공유를 포함하여 직무역량을 높일 수 있도록 한다."}, {"grade": 3, "semester": 1, "category": "전선", "title": "이차전지실무캡스톤디자인1", "eng_title": "Practical Capstone Design for Secondary Batteries1", "credit": "3-3-0", "overview": "이차전지 분야의 기초 이론과 실무 역량을 바탕으로 산업 현장에서 요구되는 문제 해 결 능력을 배양하는 것을 목표로 한다. 학생들은 이차전지 소재, 구조, 제조 및 안전성 등 핵심 주제를 중심으로 기초적인 프로젝트를 수행하며, 실험적 접근과 설계 과정을 통해 전공지식을 실무에 적용하는 경험을 쌓는다. 이를 통해 산업체가 요구하는 실질 적 역량을 이해하고 팀 기반 협업 능력을 강화한다."}, {"grade": 3, "semester": 1, "category": "전선", "title": "AI모빌리티공학", "eng_title": "AI Mobility Engineering", "credit": "3-3-0", "overview": "인공지능을 활용한 자율주행차, 전기차 및 이동로봇의 핵심 원리와 응용 기술을 학습 한다. 환경 인식, 위치 추정, 경로 계획 및 주행 제어와 함께 센서, 제어기, 구동부 및 배터리·에너지 관리 기술을 다룬다. 이론과 실습을 통해 지능형 모빌리티 시스템의 설 계 및 문제 해결 역량을 기른다."}, {"grade": 3, "semester": 1, "category": "전선", "title": "자동제어및시스템", "eng_title": "Automatic Control and Systems", "credit": "3-3-0", "overview": "동적 시스템의 수학적 모델링과 자동제어의 기본 원리를 학습한다. 전달함수와 상태공 간 표현을 기반으로 시스템의 시간응답, 안정성 및 주파수응답을 해석한다. 피드백 제 어와 PID 제어기 설계 방법을 익히고, 시뮬레이션을 통해 제어 성능을 평가한다. 모빌 리티, 로봇의 응용 사례를 통해 인공지능을 기반의 제어시스템 설계 역량을 기른다."}, {"grade": 3, "semester": 1, "category": "전선", "title": "에너지저장시스템활용", "eng_title": "Utilizing Energy Storage System", "credit": "3-3-0", "overview": "전기화학적 에너지 변환 및 저장기술에 대하여 학습한다. 전기화학적으로 에너지를 변 환하고 저장하는 장치인 ESS에 대해 이해하고 활용한다."}, {"grade": 3, "semester": 1, "category": "전선", "title": "이차전지공정장비및실무", "eng_title": "Secondary Battery Process Equipment and Practices", "credit": "3-3-0", "overview": "배터리는 안전성에 민감한 산업으로 기존에 적용된 장비를 교체하기보다는 기존 장비 의 기술을 업그레이드하는 형태로 장비를 활용하고 있어 이차전지 공정에 활용되는 기계설비와 장치에 대한 이해가 필수적이다. 이차전지 제조공정에 대한 이해를 바탕으 로, 공정별 필요한 장비의 원리를 알고 이를 운용하기 위한 지식과 기술을 학습한다."}, {"grade": 3, "semester": 1, "category": "전선", "title": "인공지능시스템", "eng_title": "Artificial Intelligence Systems", "credit": "3-3-0", "overview": "인공지능을 다루기 위한 수학적 기초 및 AI 프로그래밍, 모델링과 관련한 기초이론을 습득하며, 검증을 통한 배터리 소재 및 제조 공정의 최적화에 기여할 수 있는 역량을 강화할 수 있도록 한다."}, {"grade": 3, "semester": 2, "category": "전선", "title": "전기화학과이차전지", "eng_title": "Electrochemical and secondary battery", "credit": "3-3-0", "overview": "이차전지의 원리를 전기화학적으로 이해하고, 이차전지의 특성과 성능에 대하여 전기 화학적 분석기술을 습득하고, 전지평가 및 분석에 활용할 수 있도록 하며, 최신기술에 대한 발표와 토론을 포함하여 연구역량을 높일 수 있도록 한다."}, {"grade": 3, "semester": 2, "category": "전선", "title": "첨단산업의이해", "eng_title": "Understanding the High-Tech Industry", "credit": "3-3-0", "overview": "첨단산업은 고도의 지식·기술 집약적 산업으로 반도체, 생명분야, 우주공학, 나노소재, 정보통신 등을 핵심으로 하는 산업이다. 그리고 4차 산업혁명을 이끄는 것은 첨단산업 이라고 할 수 있다. 본 과목은 각 첨단산업에 속하는 미래기술 분야의 기초적인 원리 및 응용범위에 대하여 습득함으로써 학생들이 폭넓고 종합적 지식을 갖추도록 한다."}, {"grade": 3, "semester": 2, "category": "전선", "title": "이차전지실무캡스톤디자인2", "eng_title": "Practical Capstone Design for Secondary Batteries2", "credit": "3-3-0", "overview": "산업체와의 협업을 기반으로 한 심화형 프로젝트를 수행하여 이차전지 산업의 현장 문제를 직접 해결하는 데 초점을 둔다. 학생들은 기업이 직면한 실제 과제를 바탕으로 팀 프로젝트를 진행하며, 기획–설계–제작–검증의 전 과정을 경험한다. 이를 통해 전공 지식의 종합적 활용 능력, 창의적 문제 해결 능력, 그리고 실무 적응력을 배양한다. 또 한 산학 협력을 통한 결과물은 현장 적용 가능성을 검증받음으로써 학생들의 산업현 장 진출 역량을 제고한다."}, {"grade": 3, "semester": 2, "category": "전선", "title": "자율주행PG응용", "eng_title": "Autonomous Driving Proving Ground Applications", "credit": "3-3-0", "overview": "디지털 트윈 기반 가상 시험장(Proving Ground)에서 자율주행 시스템을 구현하고 검 증하는 실습 교과목이다. 도로 환경, 차량 및 센서를 모델링하고, 환경 인식·위치 추 정·경로 계획·주행 제어 기능을 시뮬레이터로 구현한다. 다양한 교통 상황과 기상 조 건의 시나리오를 구성하여 자율주행 성능과 안전성을 평가한다. 실제 시험장과 가상 환경의 연계를 이해하고, 시뮬레이션을 활용한 시스템 개선 역량을 기른다."}, {"grade": 3, "semester": 2, "category": "전선", "title": "BMS이해및활용", "eng_title": "Understanding and Utilizing BMS", "credit": "3-3-0", "overview": "BMS(Battery Management System)에 대해 이해하고, 배터리 특성 원리 시험 및 상태 추정하며, 알고리즘에 대한 이해를 통해 상태 추정 알고리즘 개발 및 개선 제안을 할 수 있도록 한다."}, {"grade": 4, "semester": 1, "category": "전선", "title": "배터리캡스톤디자인1", "eng_title": "Battery Capstone Design1", "credit": "3-3-0", "overview": "실제 산업현장에서 일어나는 현실적인 문제의 해결, 산업 현장의 다양한 사례 연구를 통해 이차전지의 각종 원리들이 실제 문제에 어떻게 적용되는가를 이해하고, 다양한 이차전지 분야 원리들의 종합적인 응용하는 능력을 배양한다. 학생들이 각각의 학문 분야별로 습득한 전문지식을 바탕으로 산업체에서 필요로 하는 작품들을 스스로 설계, 제작, 평가 및 개선을 통하여 창의성과 실무능력 배양하여 복합학제적인 팀원 능력, 리더의 역할을 수행할 수 있는 능력을 보유한 엔지니어 육성을 목표로 교육한다."}, {"grade": 4, "semester": 1, "category": "전선", "title": "이차전지산업동향과차세대전지", "eng_title": "Trends in the Secondary Battery Industry and Next Generation Battery", "credit": "3-3-0", "overview": "Next Generation Battery) 리튬 이차전지의 최근 산업동향에 대한 심층적 지식을 이해한다. 특히, 고에너지 밀도 를 위한 최신 양극소재(e.g., High-Ni NCM 및 NCA), 음극소재(e.g., Si, SiOx, Limetal) 및 전해질소재(e.g., 고성능/고기능성첨가제, 불화용매, 초고농도전해질) 및 이를 이용 한 전극 및 셀에 관한 최신 기술에 대해 배운다. 차세대 이차전지에 대한 심층적 지식 을 이해하며 최신 연구 동향을 개괄한다. 전고체전지, Li-S전지, 소듐이차전지, 레독스 플로우전지, 연료전지 등 차세대 전지의 기본 작동 원리 및 응용을 배운다."}, {"grade": 4, "semester": 1, "category": "전선", "title": "배터리캡스톤디자인2", "eng_title": "Battery Capstone Design2", "credit": "3-3-0", "overview": "실제 산업현장에서 일어나는 현실적인 문제의 해결, 산업 현장의 다양한 사례 연구를 통해 이차전지의 각종 원리들이 실제 문제에 어떻게 적용되는가를 이해하고, 다양한 이차전지 분야 원리들의 종합적인 응용하는 능력을 배양한다. 학생들이 각각의 학문 분야별로 습득한 전문지식을 바탕으로 산업체에서 필요로 하는 작품들을 스스로 설계, 제작, 평가 및 개선을 통하여 창의성과 실무능력 배양하여 복합학제적인 팀원 능력, 리더의 역할을 수행할 수 있는 능력을 보유한 엔지니어 육성을 목표로 교육한다."}, {"grade": 4, "semester": 2, "category": "전선", "title": "이차전지산업안전과리사이클링", "eng_title": "Safety in Industry and Recycling of Secondary Batteries", "credit": "3-3-0", "overview": "Batteries) 리튬 등 반응성이 큰 물질의 위험성에 대한 이차전지 분야의 산업안전보건 관리에 대 해 이해하고, 산업 현장에서 안전하게 산업 환경을 관리할 수 있도록 학습한다. 환경 및 에너지 분야의 최신 정책동향, 의사결정과정, 국내외 사례 및 관련 산업과의 연동 성 등에 대하여 학습한다. 이차전지 리사이클링(Recycling)에 대해 이해하고, 리사이클 링을 통해 재사용과 재활용을 할 수 있도록 학습한다."}], "tracks": ["배터리 소재·공정", "배터리 시스템·제어", "배터리 자율시스템"], "totalCredits": 105}, {"id": "ai-convergence", "area": "AI융합", "name": "AI융합학과", "eng": "Department of Artificial Intelligence Convergence", "courses": [{"grade": null, "semester": null, "category": "전선", "title": "AI·SW프로그래밍", "eng_title": "AI and Software Programming", "credit": "3-3-0", "overview": "인공지능과 소프트웨어 개발에 필요한 기초 프로그래밍 문법과 문제 해결 절차를 학습한다. 코딩 실습을 통해 데이터를 처리하고 기초 알고리즘을 구현하며, 심화 전공 교과목 이수에 필요한 논리적 사고력과 프로그래밍 역량을 기른다."}, {"grade": null, "semester": null, "category": "전선", "title": "인공지능개론", "eng_title": "Introduction to Artificial Intelligence", "credit": "3-3-0", "overview": "인공지능의 발전 과정과 핵심 개념을 이해하고, 지능형 에이전트, 탐색, 지식 표현 및 학습 패 러다임을 학습한다. 산업과 학문 분야의 주요 응용 사례와 최근 기술 동향을 살펴보고, 인 공지능 활용에 따른 윤리적 쟁점을 검토한다."}, {"grade": null, "semester": 1, "category": "전선", "title": "오픈소스웹소프트웨어", "eng_title": "Open-Source Web Software", "credit": "3-3-0", "overview": "오픈소스 프레임워크와 웹 기술을 활용하여 데이터 기반 서비스와 인공지능 기능을 제공하는 웹 애플리케이션의 개발 방법을 학습한다. 프론트엔드와 백엔드의 구조를 이해하고, 오픈소 스 협업 도구를 활용하여 웹 서비스를 구현한다."}, {"grade": null, "semester": 1, "category": "전선", "title": "AI하드웨어구조및활용", "eng_title": "AI Hardware Architecture and Applications", "credit": "3-3-0", "overview": "신경망처리장치(NPU), 텐서 코어, 메모리 계층 구조 등 인공지능 연산에 특화된 하드웨어의 구조와 특성을 학습한다. 양자화와 연산 그래프 최적화 기법을 적용하여 제한된 하드웨어 자원에서 모델의 추론 속도와 에너지 효율을 높이는 방법을 익힌다."}, {"grade": null, "semester": 1, "category": "전선", "title": "데이터수집·정보검색", "eng_title": "Data Collection and Information Retrieval", "credit": "3-3-0", "overview": "웹 크롤링과 API 연동을 활용한 정형·비정형 데이터 수집 방법과 색인, 순위화, 벡터 검색 등 정보검색의 원리를 학습한다. 수집한 데이터를 정제하고 의미 기반 검색을 지원하는 데이터 처리 절차를 구현하여, 학습 데이터와 검색 결과의 품질을 높이는 방법을 익힌다."}, {"grade": null, "semester": 1, "category": "전선", "title": "인공지능프로그래밍", "eng_title": "AI Programming", "credit": "3-3-0", "overview": "파이썬 기반의 과학 연산 및 데이터 처리 라이브러리 활용법을 학습한다. 수치 계산, 행렬 연 산 및 데이터 시각화 기법을 익히고, 실제 데이터를 인공지능 모델에 연계하여 학습과 추론 에 필요한 처리 절차를 코드로 구현한다."}, {"grade": null, "semester": 2, "category": "전선", "title": "모바일AI서비스개발", "eng_title": "Mobile AI Service Development", "credit": "3-3-0", "overview": "모바일 환경에 적합한 경량 모델을 적용하고, 기기 내 처리와 클라우드 처리를 연계하는 방법 을 학습한다. 스마트폰의 카메라, 마이크 및 센서를 활용하여 실시간 음성·영상 인식과 개인 화 추천 기능을 제공하는 모바일 애플리케이션을 설계하고 구현한다."}, {"grade": null, "semester": 2, "category": "전선", "title": "시스템소프트웨어·디바이스제어", "eng_title": "System Software and Device Control", "credit": "3-3-0", "overview": "운영체제 커널, 프로세스·메모리 관리, 디바이스 드라이버 및 입출력 제어의 작동 원리를 학습 한다. 리눅스 기반 시스템 프로그래밍을 통해 인터럽트 처리와 동기화를 실습하고, 인공지 능 가속기와 주변 장치를 안정적으로 제어하는 방법을 익힌다."}, {"grade": null, "semester": 2, "category": "전선", "title": "자료구조·알고리즘", "eng_title": "Data Structures and Algorithms", "credit": "3-3-0", "overview": "배열, 연결 리스트, 트리, 그래프 등 주요 자료구조와 탐색, 정렬, 동적 계획법 등 대표적인 알고리즘의 원리를 학습한다. 각 자료구조와 알고리즘을 구현하고 시간·공간 복잡도를 비교 하여, 문제의 특성에 맞는 방법을 선택하고 소프트웨어의 실행 성능을 개선하는 역량을 기 른다."}, {"grade": null, "semester": 2, "category": "전선", "title": "AI컴퓨팅·플랫폼", "eng_title": "AI Computing and Platforms", "credit": "3-3-0", "overview": "GPU와 인공지능 가속기를 활용한 연산 환경을 이해하고, 클라우드 및 온프레미스 플랫폼에서 인공지능 모델을 개발하고 실행하는 방법을 학습한다. 컨테이너와 분산 학습 프레임워크를 활용하여 대규모 연산 자원을 효율적으로 구성하고 관리한다."}, {"grade": null, "semester": 2, "category": "전선", "title": "AI소프트웨어프로그래밍", "eng_title": "AI Software Programming", "credit": "3-3-0", "overview": "인공지능 모델을 소프트웨어 시스템에 통합하는 데 필요한 모듈화, 예외 처리 및 API 연동 기 법을 학습한다. 객체지향 설계 원칙과 비동기 처리 기법을 적용하여 기능 확장과 유지보수 가 용이한 인공지능 애플리케이션을 개발한다."}, {"grade": null, "semester": 1, "category": "전선", "title": "AI컴퓨팅시스템구축·운영", "eng_title": "AI Computing System Implementation and Operation", "credit": "3-3-0", "overview": "Operation) 대규모 연산을 지원하는 서버, 저장장치 및 가속기 인프라의 구성과 운영 방법을 학습한다. 자원 할당과 시스템 모니터링을 실습하고, 고성능 컴퓨팅 클러스터의 성능 저하 원인을 진 단하여 시스템의 가용성과 보안성을 유지하는 역량을 기른다."}, {"grade": null, "semester": 1, "category": "전선", "title": "임베디드소프트웨어", "eng_title": "Embedded Software", "credit": "3-3-0", "overview": "마이크로컨트롤러와 임베디드 보드 환경에서 센서 입출력 제어, 실시간 처리 및 저전력 펌웨 어 개발 방법을 학습한다. 제한된 메모리와 연산 자원을 고려하여 코드를 최적화하고, 하드 웨어와 연동되는 임베디드 시스템을 구현한다."}, {"grade": null, "semester": 1, "category": "전선", "title": "컴퓨터네트워크", "eng_title": "Computer Networks", "credit": "3-3-0", "overview": "OSI 참조 모델과 TCP/IP의 계층 구조를 바탕으로 라우팅, 전송 제어 및 네트워크 프로토콜의 작동 원리를 학습한다. 소켓 프로그래밍과 네트워크 트래픽 분석을 실습하여 클라이언트와 서버 간 데이터 교환 및 분산 시스템의 통신 방식을 이해한다."}, {"grade": null, "semester": 1, "category": "전선", "title": "데이터사이언스및분석실무", "eng_title": "Data Science and Analytics Practice", "credit": "3-3-0", "overview": "탐색적 데이터 분석(EDA), 통계적 가설 검정, 시각화 및 예측 분석을 실제 문제에 적용한다. 다양한 분야의 복합 데이터를 분석하여 의사결정에 필요한 근거를 도출하고, 분석 결과를 표와 그래프 등을 활용해 명확하게 전달하는 역량을 기른다."}, {"grade": null, "semester": 1, "category": "전선", "title": "인공지능모델링실습", "eng_title": "AI Modeling Practice", "credit": "3-3-0", "overview": "실제 데이터를 활용하여 전처리, 특성 공학, 모델 선정, 하이퍼파라미터 조정 및 성능평가를 수행한다. 정형·비정형 데이터를 대상으로 실험을 반복하고 모델의 오차 원인을 분석하여, 실제 문제에 적용할 수 있는 예측·분류 모델을 개발한다."}, {"grade": null, "semester": 1, "category": "전선", "title": "머신러닝", "eng_title": "Machine Learning", "credit": "3-3-0", "overview": "지도학습, 비지도학습 및 강화학습의 수학적·통계적 원리를 이해하고, 회귀·분류·군집화 모델 의 학습과 평가 방법을 익힌다. 교차 검증과 앙상블 기법을 실습하여 과적합을 줄이고 일반 화 성능을 높이며, 데이터와 과제의 특성에 맞는 알고리즘을 선정하고 적용한다."}, {"grade": null, "semester": 1, "category": "전선", "title": "AI소프트웨어설계·품질관리", "eng_title": "AI Software Design and Quality Management", "credit": "3-3-0", "overview": "인공지능 시스템의 특성을 반영한 소프트웨어 구조 설계, 데이터·모델 검증, 테스트 자동화 및 코드 품질관리 방법을 학습한다. 소프트웨어 공학의 표준과 지속적 통합·배포(CI/CD) 기반 품질보증 절차를 적용하여 시스템의 결함을 줄이고 신뢰성을 높이는 역량을 기른다."}, {"grade": null, "semester": 1, "category": "전선", "title": "데이터베이스설계·활용", "eng_title": "Database Design and Applications", "credit": "3-3-0", "overview": "관계형·비관계형 데이터베이스의 모델링, SQL 질의 및 트랜잭션 처리 원리를 학습한다. 정규 화, 인덱싱 및 NoSQL 데이터 처리 기법을 실습하고, 인공지능 서비스와 데이터 분석에 적 합한 저장·조회 구조를 설계한다."}, {"grade": null, "semester": 2, "category": "전선", "title": "클라우드·엣지AI컴퓨팅", "eng_title": "Cloud and Edge AI Computing", "credit": "3-3-0", "overview": "클라우드의 고성능 연산과 엣지 기기의 저지연 처리를 결합하는 분산 인공지능 시스템의 설계 방법을 학습한다. 모델 경량화와 배포 기법을 익히고, 네트워크 대역폭, 개인정보 보호 및 실시간 처리 요구사항을 고려하여 클라우드와 엣지 간 연산을 분담하는 시스템을 구현한다."}, {"grade": null, "semester": 2, "category": "전선", "title": "지능형IoT시스템개발", "eng_title": "Intelligent IoT System Development", "credit": "3-3-0", "overview": "센서 네트워크, 통신 프로토콜, 데이터 수집 절차 및 인공지능 추론 기능을 통합하여 지능형 사물인터넷(IoT) 시스템을 개발한다. MQTT 등 경량 통신 프로토콜과 엣지 추론 기술을 적 용하여 스마트홈, 스마트팩토리 등 현장에 활용할 수 있는 시스템을 구현한다."}, {"grade": null, "semester": 2, "category": "전선", "title": "인공지능시스템응용·MLOps실무", "eng_title": "AI System Applications and MLOps Practice", "credit": "3-3-0", "overview": "Practice) 학습된 인공지능 모델의 배포, 버전 관리, 처리 절차 자동화, 성능 변화 모니터링 및 재학습 등 모델 운영에 필요한 MLOps 기법을 학습한다. 데이터 수집부터 모델 갱신까지의 과정을 자동화하여 인공지능 서비스를 안정적으로 운영하는 역량을 기른다."}, {"grade": null, "semester": 2, "category": "전선", "title": "자연어처리", "eng_title": "Natural Language Processing", "credit": "3-3-0", "overview": "형태소 분석, 임베딩, 시퀀스 모델링 및 사전학습 언어모델 등 텍스트 이해와 생성에 필요한 핵심 기법을 학습한다. 문서 분류, 개체명 인식, 기계번역 및 질의응답 기능을 구현하여 비 정형 언어 데이터를 처리하는 실무 역량을 기른다."}, {"grade": null, "semester": 2, "category": "전선", "title": "인공지능응용기술실무1", "eng_title": "Applied AI Technology Practice I", "credit": "3-3-0", "overview": "산업과 일상생활에서 발생하는 문제를 정의하고, 데이터 처리 절차의 구축부터 인공지능 모델 적용과 시제품 구현까지의 과정을 수행한다. 실제 데이터와 현장의 요구사항을 분석하여 문 제에 적합한 인공지능 기술을 선정하고, 작동 가능한 초기 시스템을 개발한다."}, {"grade": null, "semester": 2, "category": "전선", "title": "AI융합캡스톤디자인1", "eng_title": "AI Convergence Capstone Design I", "credit": "3-3-0", "overview": "팀별로 인공지능 융합 과제를 기획하고, 관련 문헌과 데이터를 조사하여 문제를 구체화한다. 전공 지식을 적용해 해결 방안을 설계하고 시제품을 제작하며, 프로젝트 관리 도구를 활용 하여 개발 일정과 팀별 역할을 관리한다."}, {"grade": null, "semester": 1, "category": "전선", "title": "AI시스템네트워크·통신", "eng_title": "AI System Networking and Communications", "credit": "3-3-0", "overview": "대규모 모델 학습, 분산 추론 및 실시간 데이터 스트리밍에 필요한 고대역폭·저지연 네트워크 의 구성과 통신 최적화 방법을 학습한다. 분산 노드 간 모델 매개변수 동기화에 드는 통신 비용을 줄이는 방법을 익히고, 스트리밍 프로토콜을 활용하여 안정적인 인공지능 서비스 통 신 환경을 구성한다."}, {"grade": null, "semester": 1, "category": "전선", "title": "딥러닝모델설계·개발", "eng_title": "Deep Learning Model Design and Development", "credit": "3-3-0", "overview": "인공신경망, 합성곱 신경망(CNN), 순환 신경망(RNN), 트랜스포머 등 주요 딥러닝 구조의 작 동 원리를 학습한다. 딥러닝 프레임워크를 활용하여 과제에 적합한 모델을 설계하고, 역전 파, 최적화 및 전이학습 기법을 적용해 모델을 학습시킨다."}, {"grade": null, "semester": 1, "category": "전선", "title": "거대언어모델응용", "eng_title": "Large Language Model Applications", "credit": "3-3-0", "overview": "거대언어모델(LLM)의 구조와 작동 원리를 이해하고, 프롬프트 설계, 검색 증강 생성(RAG), 미 세 조정 및 에이전트 활용 기법을 학습한다. 모델의 환각 현상을 완화하고 연산 효율을 높 이는 방법을 실습하며, 분야별 전문 지식을 연계한 서비스를 구현한다."}, {"grade": null, "semester": 1, "category": "전선", "title": "인공지능응용기술실무2", "eng_title": "Applied AI Technology Practice II", "credit": "3-3-0", "overview": "인공지능응용기술실무1에서 개발한 초기 시스템을 바탕으로 인공지능 기법을 고도화하고, 시 스템 통합과 성능 검증을 수행한다. 현장 요구사항, 사용자 의견 및 정량적 성능 지표를 반 영하여 모델과 사용자 인터페이스를 개선하고 응용 시스템을 완성한다."}, {"grade": null, "semester": 1, "category": "전선", "title": "AI융합캡스톤디자인2", "eng_title": "AI Convergence Capstone Design II", "credit": "3-3-0", "overview": "AI융합캡스톤디자인1에서 개발한 시제품을 발전시켜 통합 시스템을 구현하고, 성능을 평가하 여 결과를 시연하고 발표한다. 산업 현장의 문제를 해결하거나 사회적 가치를 창출하는 융 합 프로젝트를 완성하고, 기술 문서 작성과 대외 발표 역량을 기른다."}, {"grade": null, "semester": 2, "category": "전선", "title": "피지컬AI시스템구축·응용", "eng_title": "Physical AI System Implementation and Applications", "credit": "3-3-0", "overview": "(Physical AI System Implementation and Applications) 센서 기반 인지, 제어 알고리즘, 시뮬레이션 및 인공지능 모델을 결합하여 물리적 환경과 상 호작용하는 로봇과 자율 시스템의 구현 원리를 학습한다. 시뮬레이션에서의 학습 결과를 실 제 하드웨어 제어와 연계하여, 주변 환경을 인식하고 자율적으로 판단·행동하는 시스템을 설계한다."}, {"grade": null, "semester": 2, "category": "전선", "title": "생성형인공지능응용", "eng_title": "Generative AI Applications", "credit": "3-3-0", "overview": "텍스트, 이미지 및 멀티모달 데이터를 생성하는 인공지능 모델의 작동 원리를 학습한다. 확산 모델과 멀티모달 모델을 활용하여 분야별 콘텐츠 생성, 업무 절차 자동화 및 생성형 인공지 능 기반 응용 서비스를 설계하고 구현한다."}], "tracks": ["스마트제조 AI", "피지컬 AI", "AI 첨단 빅데이터"], "wide": true, "totalCredits": 96}];
+
+  const mainView = document.getElementById("mainView");
+  const detailView = document.getElementById("detailView");
+  const deptGrid = document.getElementById("deptGrid");
+  const detailContent = document.getElementById("detailContent");
+  const backBtn = document.getElementById("backBtn");
+  const prevBtn = document.getElementById("prevDept");
+  const nextBtn = document.getElementById("nextDept");
+
+  let currentIdx = 0;
+  let selectedGrade = "all";
+  let searchQuery = "";
+
+  function esc(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function renderGrid() {
+    deptGrid.innerHTML = DEPTS.map((d, idx) => `
+      <button type="button" class="dept-card${d.wide ? " span-wide" : ""}" data-idx="${idx}">
+        <div class="dept-top">
+          <span class="dept-area">${esc(d.area)}</span>
+          <span class="dept-arrow">교과목 보기 ›</span>
+        </div>
+        <div class="dept-name-row">
+          <span class="dept-name">${esc(d.name)}</span>
+          <span class="track-cnt">${d.courses.length}과목</span>
+        </div>
+        <div class="chips">
+          ${d.tracks.map(t => `<span class="chip">${esc(t)}</span>`).join("")}
+        </div>
+      </button>
+    `).join("");
+
+    deptGrid.querySelectorAll(".dept-card").forEach(btn => {
+      btn.addEventListener("click", () => openDept(Number(btn.dataset.idx)));
+    });
+  }
+
+  function renderCourseList(dept) {
+    const container = document.getElementById("courseGroups");
+    if (!container) return;
+
+    const q = searchQuery.trim().toLowerCase();
+    const filtered = dept.courses.filter(c => {
+      if (selectedGrade !== "all" && c.grade !== Number(selectedGrade)) return false;
+      if (q) {
+        const hay = (c.title + " " + c.eng_title + " " + c.overview).toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    if (!filtered.length) {
+      container.innerHTML = `<div class="empty-state">조건에 맞는 교과목이 없습니다.</div>`;
+      return;
+    }
+
+    // Group by grade-semester
+    const groups = new Map();
+    for (const c of filtered) {
+      const key = `${c.grade}-${c.semester}`;
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(c);
+    }
+
+    let html = "";
+    for (const [key, items] of groups.entries()) {
+      const [g, s] = key.split("-");
+      html += `
+        <div class="term-group">
+          <div class="term-head">
+            <span>${g}학년 ${s}학기</span>
+            <span class="term-cnt">${items.length}과목</span>
+          </div>
+          <div class="course-list">
+            ${items.map((c, idx) => `
+              <article class="course-item">
+                <button type="button" class="course-btn" aria-expanded="false">
+                  <div class="course-main">
+                    <div class="course-title-row">
+                      <span class="c-badge">${esc(c.category)}</span>
+                      <span class="c-name">${esc(c.title)}</span>
+                    </div>
+                    ${c.eng_title ? `<span class="c-eng">${esc(c.eng_title)}</span>` : ""}
+                  </div>
+                  <div class="course-right">
+                    <span class="c-credit">${esc(c.credit)}</span>
+                    <span class="c-chev">▾</span>
+                  </div>
+                </button>
+                <div class="course-body">
+                  <div class="overview-label">교과목 개요</div>
+                  <p class="overview-text">${esc(c.overview)}</p>
+                </div>
+              </article>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    container.innerHTML = html;
+
+    container.querySelectorAll(".course-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const item = btn.closest(".course-item");
+        const isOpen = item.classList.toggle("open");
+        btn.setAttribute("aria-expanded", String(isOpen));
+      });
+    });
+  }
+
+  function openDept(idx) {
+    currentIdx = idx;
+    selectedGrade = "all";
+    searchQuery = "";
+    const d = DEPTS[idx];
+
+    const grades = [...new Set(d.courses.map(c => c.grade))].sort();
+
+    detailContent.innerHTML = `
+      <div class="detail-head">
+        <span class="dept-area">${esc(d.area)}</span>
+        <h2>${esc(d.name)}</h2>
+        <p class="detail-eng">${esc(d.eng)}</p>
+        <p class="detail-meta">총 ${d.courses.length}과목 · ${d.totalCredits}학점 (‘27학년도 전공 교육과정 편성안)</p>
+        <div class="chips">
+          ${d.tracks.map(t => `<span class="chip">${esc(t)}</span>`).join("")}
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="grade-tabs" role="tablist">
+          <button type="button" class="grade-tab active" data-grade="all">전체 (${d.courses.length})</button>
+          ${grades.map(g => {
+            const cnt = d.courses.filter(c => c.grade === g).length;
+            return `<button type="button" class="grade-tab" data-grade="${g}">${g}학년 (${cnt})</button>`;
+          }).join("")}
+        </div>
+        <input id="courseSearch" class="search-input" type="search" placeholder="교과목명·키워드 검색">
+      </div>
+
+      <div id="courseGroups"></div>
+    `;
+
+    detailContent.querySelectorAll(".grade-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        selectedGrade = tab.dataset.grade;
+        detailContent.querySelectorAll(".grade-tab").forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        renderCourseList(d);
+      });
+    });
+
+    const searchEl = document.getElementById("courseSearch");
+    searchEl.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderCourseList(d);
+    });
+
+    renderCourseList(d);
+
+    const prevIdx = (idx - 1 + DEPTS.length) % DEPTS.length;
+    const nextIdx = (idx + 1) % DEPTS.length;
+    prevBtn.textContent = `‹ ${DEPTS[prevIdx].name}`;
+    prevBtn.onclick = () => openDept(prevIdx);
+    nextBtn.textContent = `${DEPTS[nextIdx].name} ›`;
+    nextBtn.onclick = () => openDept(nextIdx);
+
+    mainView.classList.add("hidden");
+    detailView.classList.add("active");
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  function closeDept() {
+    detailView.classList.remove("active");
+    mainView.classList.remove("hidden");
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  backBtn.addEventListener("click", closeDept);
+  renderGrid();
+</script>
+</body>
+</html>
